@@ -30,7 +30,8 @@ _Zanshin_ can be run as a server that accepts connections from external applicat
 
 You should see many logging messages in Eclipse's _Console_ view. Just to give an idea, these are the informational messages printed by _Zanshin_ v0.91 when started (other messages were deleted on purpose, this is just to give you a reference):
 
-`[zanshin.logging          ] INFO: BundleEvent STARTED
+```
+[zanshin.logging          ] INFO: BundleEvent STARTED
 [zanshin.core             ] INFO: Zanshin Core Component starting...
 [zanshin.core             ] INFO: ServiceEvent REGISTERED
 [zanshin.core             ] INFO: ServiceEvent REGISTERED
@@ -60,7 +61,8 @@ You should see many logging messages in Eclipse's _Console_ view. Just to give a
 [zanshin.monitoring       ] INFO: Adaptation Service injected in the monitoring thread.
 [zanshin.monitoring       ] INFO: Repository Service injected in the monitoring thread.
 [zanshin.monitoring       ] INFO: Monitoring Service injected in this bundle
-[zanshin.monitoring       ] INFO: BundleEvent STARTED`
+[zanshin.monitoring       ] INFO: BundleEvent STARTED
+```
 
 To exit _Zanshin_, click the _Console_ view, type `exit` and press Enter or click on the red square (stop) button to force Equinox to quit. To run _Zanshin_ again, just click the menu _Run -> Run History -> Zanshin_ (replace _Zanshin_ with whatever name you gave to the run configuration).
 
@@ -74,11 +76,11 @@ To run it, locate the class `it.unitn.disi.zanshin.simulation.Main` in the `zans
 
 When ran, the Simulation Console should display the following messages (which may be intertwined with logging messages):
 
-`残心へようこそ (Welcome to Zanshin!)
-
+```
+残心へようこそ (Welcome to Zanshin!)
 Initializing simulations, please wait...
-
-Done. If you need assistance, use the 'help' command.`
+Done. If you need assistance, use the 'help' command.
+```
 
 Type `help` (and press Enter) to view the available commands and learn how to run simulations.
 
