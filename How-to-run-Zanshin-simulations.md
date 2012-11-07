@@ -94,7 +94,7 @@ Separating the console from _Zanshin_ is easy: open a terminal (command prompt o
 
 `java -Djava.util.logging.config.file=logging.properties -cp lib/zanshin-remote.jar:bin/ it.unitn.disi.zanshin.simulation.Main`
 
-(Windows users might have to separate the classpath using semicolons instead of colons: `lib/zanshin-remote.jar:bin/`)
+(Windows users might have to separate the classpath using semicolons instead of colons: `lib/zanshin-remote.jar;bin/`)
 
 The `-Djava.util.logging.config.file=logging.properties` option tells Java's logging framework to use the configurations supplied in this file, which is at the root of the `zanshin-simulations` project. This file instructs the logging framework to send logging information to a file called `zanshin0.log` in your system's temporary directory. The location of this directory changes from system to system. Check out [this blog post](http://rationalpi.wordpress.com/2007/01/26/javaiotmpdir-inconsitency/) for a simple way of finding out where the temporary directory is in your operating system.
 
