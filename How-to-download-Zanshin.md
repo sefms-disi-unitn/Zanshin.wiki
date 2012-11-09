@@ -21,6 +21,8 @@ Once EMF is installed, the final pieces of software required are the *AspectJ De
 
 At the [AJDT website](http://eclipse.org/ajdt/downloads/), make sure you use the _Eclipse 3.8 and 4.2 Update Site URL_ that is under the _AJDT 2.2 release builds for Eclipse 4.2 and 3.7_ section of the page. The item _AspectJ Development Tools_ should be inside a category with the same name, whereas _Equinox Weaving SDK_ should be found under the _Other AJDT Tools_ category.
 
+Finally, after everything is installed, you should update your Eclipse installation to make sure everything is compatible with the versions used in _Zanshin_: click on the menu _Help -> Check for Updates_ and follow the wizard to install whatever is proposed by the IDE. Note that part of AJDT is also updated, so it's important you do this after everything is installed.
+
 
 Downloading _Zanshin_
 ---------------------
