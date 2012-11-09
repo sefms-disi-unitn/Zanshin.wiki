@@ -1,10 +1,11 @@
 Welcome to the Zanshin wiki! 
 
-### For _Zanshin_ users:
+### If you just want to try _Zanshin_:
 
 * [[How to download Zanshin]]
 * [[How to run Zanshin simulations]]
 
-### For _Zanshin_ developers:
+
+### If you actually want to use _Zanshin_ to manage your system:
 
 * Coming soon...
