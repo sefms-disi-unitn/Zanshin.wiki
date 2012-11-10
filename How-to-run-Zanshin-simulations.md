@@ -8,7 +8,7 @@ Running the _Zanshin_ Server
 
 _Zanshin_ can be run as a server that accepts connections from external applications which would like to take implement adaptivity based on the framework's feedback loop architecture. To do so, follow the steps below:
 
-1. Click the menu _Run -> Run Configurations...;
+1. Click the menu _Run -> Run Configurations..._;
 
 2. At the left-hand side of the _Run Configurations_ window, select the _OSGi Framework_ item and click the _New launch configuration_ button at the top of the list (first button on the left). A new configuration is created and opened at the right-hand side of the window;
 
@@ -16,19 +16,13 @@ _Zanshin_ can be run as a server that accepts connections from external applicat
 
 4. At the _Bundles_ tab, click the _Deselect All_ button at the right of the list and then mark all `it.unitn.disi.zanshin` bundles shown in the list under the _Workspace_ category;
 
-5. _Zanshin_ bundles should be loaded at a specific order to make sure that dependencies are ready to be injected when needed. Therefore, set the following start levels for the bundles by clicking on the word _default_ next to their names and changing it to a number: `adaptation` = 4, `adaptation.qualia` = 4, `controller` = 4, `core` = 3, `logging` = 2 and `monitoring` = 5;
+5. Some _Zanshin_ bundles depend on others. To guarantee proper wiring of dependencies (until I figure out how to do this automatically), set the start level of the `core` bundle to `3` and of the `logging` bundle to `2`. This can be done by clicking on the word `default` under the _Start Level_ column, next to the bundle's names;
 
-6. Locate and mark the bundles `org.apache.felix.gogo.shell`, `org.eclipse.equinox.console` and `org.eclipse.equinox.ds`. You can use the filter bar at the top of the list to search for it more quickly;
+6. In order to add all required dependencies, click the _Add Required Bundles_ button (straight below this button there is a count of selected bundles that should say something like _44 out of 667 selected_);
 
-7. In order to add all other required dependencies, click the _Add Required Bundles_ button many times, until no more bundles are selected by Eclipse (straight below this button there is a count of selected bundles that you can monitor -- e.g., _49 out of 1062 selected_);
+7. Click _Apply_, then _Run_.
 
-8. Change to the _Arguments_ tab and add two extra switches to the end of the _VM arguments_ field: ` -Dosgi.framework.extensions=org.eclipse.equinox.weaving.hook -XX:-UseSplitVerifier` (note: don't delete what's already there and make sure you separate the existing switches from these new ones with a blank space);
-
-9. Change to the _Settings_ tab to make sure you select a Java 7 runtime environment. Marking _Clear the configuration area before launching_ is also recommended as it may help if you experience strange problems during the execution;
-
-10. Click _Apply_, then _Run_.
-
-You should see many logging messages in Eclipse's _Console_ view. Just to give an idea, these are the informational messages printed by _Zanshin_ v0.91 when started (other messages were deleted on purpose, this is just to give you a reference):
+You should see many logging messages in Eclipse's _Console_ view. Just to give an idea, these are the informational messages printed by _Zanshin_ v0.92 when started (other messages were deleted on purpose, this is just to give you a reference):
 
 ```
 [zanshin.logging          ] INFO: BundleEvent STARTED
@@ -36,35 +30,36 @@ You should see many logging messages in Eclipse's _Console_ view. Just to give a
 [zanshin.core             ] INFO: ServiceEvent REGISTERED
 [zanshin.core             ] INFO: ServiceEvent REGISTERED
 [zanshin.core             ] INFO: BundleEvent STARTED
-[zanshin.controller       ] INFO: Zanshin Controller Component starting...
-[zanshin.controller       ] INFO: ServiceEvent REGISTERED
-[zanshin.controller       ] INFO: Model Management Service injected in the RMI server
-[zanshin.controller       ] INFO: Repository Service injected in the RMI server
-[zanshin.controller       ] INFO: Zanshin Server injected in this bundle
-[zanshin.controller       ] INFO: Zanshin Controller Component has started its server.
-[zanshin.controller       ] INFO: ServiceEvent REGISTERED
-[zanshin.controller       ] INFO: Repository Service injected in the RMI Target System Controller Service
-[zanshin.controller       ] INFO: Zanshin Server injected in the RMI Target System Controller Service
-[zanshin.core             ] INFO: Target System Controller Service injected in this bundle
-[zanshin.core             ] INFO: Repository Service injected in the activator
-[zanshin.controller       ] INFO: BundleEvent STARTED
 [zanshin.adaptation       ] INFO: Zanshin Adaptation Component starting...
 [zanshin.adaptation       ] INFO: ServiceEvent REGISTERED
 [zanshin.adaptation       ] INFO: BundleEvent STARTED
 [zanshin.adaptation.qualia] INFO: Zanshin Adaptation Sub-component "Qualia" starting...
 [zanshin.adaptation.qualia] INFO: ServiceEvent REGISTERED
-[zanshin.core             ] INFO: Reconfiguration Service added to this bundle: qualia
 [zanshin.adaptation.qualia] INFO: BundleEvent STARTED
 [zanshin.monitoring       ] INFO: Zanshin Monitoring Component starting...
-[zanshin.monitoring       ] INFO: ServiceEvent REGISTERED
 [zanshin.monitoring       ] INFO: Monitoring thread started...
 [zanshin.monitoring       ] INFO: Adaptation Service injected in the monitoring thread.
 [zanshin.monitoring       ] INFO: Repository Service injected in the monitoring thread.
 [zanshin.monitoring       ] INFO: Monitoring Service injected in this bundle
+[zanshin.monitoring       ] INFO: ServiceEvent REGISTERED
 [zanshin.monitoring       ] INFO: BundleEvent STARTED
+[zanshin.controller       ] INFO: Zanshin Controller Component starting...
+[zanshin.controller       ] INFO: Model Management Service injected in the RMI server
+[zanshin.controller       ] INFO: Repository Service injected in the RMI server
+[zanshin.controller       ] INFO: Zanshin Server injected in this bundle
+[zanshin.controller       ] INFO: Zanshin Controller Component has started its server.
+[zanshin.controller       ] INFO: Repository Service injected in the RMI Target System Controller Service
+[zanshin.controller       ] INFO: Zanshin Server injected in the RMI Target System Controller Service
+[zanshin.core             ] INFO: Target System Controller Service injected in this bundle
+[zanshin.core             ] INFO: Repository Service injected in the activator
+[zanshin.core             ] INFO: Monitoring Service injected in the activator
+[zanshin.core             ] INFO: Reconfiguration Service added to this bundle: qualia
+[zanshin.controller       ] INFO: ServiceEvent REGISTERED
+[zanshin.controller       ] INFO: ServiceEvent REGISTERED
+[zanshin.controller       ] INFO: BundleEvent STARTED
 ```
 
-To exit _Zanshin_, click the _Console_ view, type `exit` and press Enter or click on the red square (stop) button to force Equinox to quit. To run _Zanshin_ again, just click the menu _Run -> Run History -> Zanshin_ (replace _Zanshin_ with whatever name you gave to the run configuration).
+To exit _Zanshin_, click the _Console_ view, type `exit` and press Enter twice or click on the red square (stop) button to force Equinox to quit. To run _Zanshin_ again, just click the menu _Run -> Run History -> Zanshin_ (replace _Zanshin_ with whatever name you gave to the run configuration).
 
 
 Running the Simulation Console
