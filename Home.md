@@ -1,11 +1,16 @@
 Welcome to the Zanshin wiki! 
 
-### If you just want to try _Zanshin_:
+### Try _Zanshin_:
+
+If you just want to see _Zanshin_ at work, you can use the simulations that are already included in its source code. Read the following pages for instructions on how to obtain the code and execute the simulations.
 
 * [[How to download Zanshin]]
 * [[How to run Zanshin simulations]]
 
 
-### If you actually want to use _Zanshin_ to manage your system:
+### Use _Zanshin_:
 
-* Coming soon...
+The next step is to apply _Zanshin_ to a system of your own. We suggest you do this in two steps: first create a simulation of your system (and, if you can, contribute it to the `zanshin-simulations` project!); second, you develop an actual controller which mediates the communication between a real system and _Zanshin_. The pages below contain useful information for these tasks.
+
+* [[How to create your own Zanshin simulation]]
+* [[How to use Zanshin with a real system]]
