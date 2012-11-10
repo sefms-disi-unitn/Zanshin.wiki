@@ -4,12 +4,12 @@ On the other hand, by creating a simulation you actually perform some of the tas
 
 In this tutorial, we go through the steps of creating a simulation in _Zanshin_. We divide this process in 6 parts:
 
-1. [Create a requirements meta-model for your system](Creating a simulation, part 1: the meta-model)
-2. [Create a requirements model](Creating a simulation, part 2: the model)
-3. [Create and run a simple Simulation class](Creating a simulation, part 3: a simple Simulation class)
-4. [Implement proper initialization of your simulation](Creating a simulation, part 4: simulation initialization)
-5. [Simulate the monitoring part](Creating a simulation, part 5: simulate monitoring)
-6. [Simulate the adaptation part](Creating a simulation, part 6: simulate adaptation)
+1. [Create a requirements meta-model for your system](Creating a simulation, part 1. The meta model)
+2. [Create a requirements model](Creating a simulation, part 2. The model)
+3. [Create and run a simple Simulation class](Creating a simulation, part 3. A simple Simulation class)
+4. [Implement proper initialization of your simulation](Creating a simulation, part 4. Simulation initialization)
+5. [Simulate the monitoring part](Creating a simulation, part 5. Simulate monitoring)
+6. [Simulate the adaptation part](Creating a simulation, part 6. Simulate adaptation)
 
 
 For our example, we will use as target system a Meeting Scheduler application, a classic example in research papers on Requirements Engineering and one that has been used in many publications about the _Zanshin_ approach. The interested reader could refer to the following publications for more details:
