@@ -17,17 +17,13 @@ Once running, install *EMF - Eclipse Modeling Framework SDK* from the Juno repos
 3. Expand the _Modeling_ category and select the item _EMF - Eclipse Modeling Framework SDK_;
 4. Click _Next >_ and follow the Wizard until EMF is installed, restarting Eclipse at the end.
 
-Once EMF is installed, the final pieces of software required are the *AspectJ Development Tools* and the *Equinox Weaving SDK*. To install these, visit the [AJDT website](http://eclipse.org/ajdt/downloads/) to obtain the Update Site URL and perform a procedure similar to the one used to install EMF, but using the AJDT Update Site URL instead of the Juno repository.
-
-At the [AJDT website](http://eclipse.org/ajdt/downloads/), make sure you use the _Eclipse 3.8 and 4.2 Update Site URL_ that is under the _AJDT 2.2 release builds for Eclipse 4.2 and 3.7_ section of the page. The item _AspectJ Development Tools_ should be inside a category with the same name, whereas _Equinox Weaving SDK_ should be found under the _Other AJDT Tools_ category.
-
-Finally, after everything is installed, you should update your Eclipse installation to make sure everything is compatible with the versions used in _Zanshin_: click on the menu _Help -> Check for Updates_ and follow the wizard to install whatever is proposed by the IDE. Note that part of AJDT is also updated, so it's important you do this after everything is installed.
+Once EMF is installed, you should also update your Eclipse installation to make sure everything is compatible with the versions used in _Zanshin_: click on the menu _Help -> Check for Updates_ and follow the wizard to install whatever is proposed by the IDE.
 
 
 Downloading _Zanshin_
 ---------------------
 
-Once all the necessary tools have been installed and Eclipse has been restarted, follow these steps to download _Zanhsin_ to your Eclipse workspace:
+Once the necessary tools have been installed and Eclipse has been restarted, follow these steps to download _Zanhsin_ to your Eclipse workspace:
 
 1. Click on the menu _File -> Import..._;
 2. Under the category _Git_, select the _Projects from Git_ item and click _Next >_;
