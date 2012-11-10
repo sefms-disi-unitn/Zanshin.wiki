@@ -1,0 +1,3 @@
+Work in progress...
+
+Next: [implement proper initialization of your simulation](Creating a simulation, part 4. Simulation initialization)
