@@ -1,0 +1,3 @@
+Work in progress...
+
+Next: [simulate the adaptation part](Creating a simulation, part 6. Simulate adaptation)
