@@ -17,3 +17,6 @@ For our example, we will use as target system a Meeting Scheduler application, a
 * Souza, V.E.S. [Requirements-based Software System Adaptation](http://eprints-phd.biblio.unitn.it/809/). PhD thesis, University of Trento, Italy, 2012 (in particular section 2.1);
 * Souza, V.E.S.; Lapouchnian, A.; Angelopoulos, K.; Mylopoulos, J. [Requirements-driven software evolution](http://dx.doi.org/10.1007/s00450-012-0232-2). In: Computer Science – Research and Development, Springer, 2012;
 * Souza, V.E.S.; Lapouchnian, A.; Mylopoulos, J. [System Identification for Adaptive Software Systems: A Requirements Engineering Perspective](http://dx.doi.org/10.1007/978-3-642-24606-7_26). In: 30th International Conference on Conceptual Modeling (ER’11), Brussels, Belgium. November, 2011.
+
+
+*Important note to _Zanshin_ developers:* when following this tutorial to make your own simulations, if you plan on committing them to the repository (and you should), make sure you are using the *develop* branch. On Eclipse, right-click any of the _Zanshin_ projects and select the menu _Team -> Switch To -> develop_ (if _develop_ is grayed out, it means you're already on that branch).
