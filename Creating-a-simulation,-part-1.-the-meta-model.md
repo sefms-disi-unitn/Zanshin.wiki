@@ -41,7 +41,11 @@ Eclipse's ECore editor consists of a tree-like structure of elements starting wi
 
 ![Setting the basic information for the scheduler EPackage using Eclipse's ECore editor.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/ecore-editor-scheduler-package.png)
 
-Having set the package's basic information, use the _New Child_ pop-up menu to create `EClass` children of your package. In our case, referring to the goal model shown at the beginning of this page, we should create elements to represent goals like _Schedule meeting_, _Collect timetables_, etc., tasks such as _Characterize meeting_, _Call participants_, etc. and so on. Their names, however, should not contain spaces, so we convert them to mnemonics, prepending a letter that indicates the type of element, i.e., `G_SchedMeet`, `G_CollectTime`, `T_CharactMeet`, `T_CallPartic`, etc. A complete list of goal elements and their corresponding ECore classes can be seen in Table 3.2 (page 72) of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/).
+
+Adding the basic GORE elements
+------------------------------
+
+Having set the package's basic information, use the _New Child_ pop-up menu to create `EClass` children of your package. In our case, referring to the goal model shown at the beginning of this page, we should create elements to represent goals like _Schedule meeting_, _Collect timetables_, etc., tasks such as _Characterize meeting_, _Call participants_, etc. and so on. Their names, however, should not contain spaces, so we convert them to mnemonics, prepending a letter that indicates the type of element, i.e., `G_SchedMeet`, `G_CollectTime`, `T_CharactMeet`, `T_CallPartic`, etc. A complete list of goal elements and their corresponding ECore classes can be seen in Table 3.2 (page 72) of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/). It's also important that the meta-model contains a sub-class of the `GoalModel` class. This class will be the root of the requirements model in the [next step](Creating a simulation, part 2. The model) of the tutorial.
 
 `EClass` elements are created empty, so follow the same procedure using the _Properties_ view to set their attributes. Important attributes are _Name_ and _ESuper Types_. The former is self-explanatory, while the latter contains the list of classes extended by the selected item. In our case, you should choose one of the base meta-classes from _Zanshin_. However, to be able to see them when you click the `...` button associated with the _ESuper Types_ property, you should load the appropriate meta-models into your ECore. Follow these steps:
 
@@ -50,11 +54,11 @@ Having set the package's basic information, use the _New Child_ pop-up menu to c
 3. Below the list, select the option _Runtime Version_;
 4. Select packages `http://disi.unitn.it/zanshin/1.0/eca` and `http://disi.unitn.it/zanshin/1.0/gore` and click _OK_ until you end up back in the editor.
 
-Now, when you click the `...` button to set the _ESuper Types_ property for an element of your meta-model you will see a dialog similar to the one shown in the image below. Choose the appropriate superclass (in the example, `G_SchedMeet` should extend `Goal` and click _OK_.
+Now, when you click the `...` button to set the _ESuper Types_ property for an element of your meta-model you will see a dialog similar to the one shown in the image below. Choose the appropriate superclass (in the example, `G_SchedMeet` should extend `Goal`) and click _OK_.
 
 ![Choosing the base class for a goal of the Meeting Scheduler after base Zanshin models have been registered in the model.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/ecore-editor-supertype-selection.png)
 
-Continue these steps until you have the full meta-model (tip: you can copy & paste elements in the ECore editor, which might be faster than using the _New Child_  pop-up menu). Obviously, you can also do it iteratively, adding just enough classes for you to implement one simulation and coming back to this step to add more when needed. Below you can see the full meta-model of the Meeting Scheduler in the ECore editor and its XML source code.
+Continue these steps until you have the full meta-model (tip: you can copy & paste elements in the ECore editor, which might be faster than using the _New Child_  pop-up menu). Obviously, you can also do it iteratively, adding just enough classes for you to implement one simulation and coming back to this step to add more when needed. Below you can see the full meta-model of the Meeting Scheduler in the ECore editor and its XML source code. Notice, in the figure, the class `SchedulerGoalModel`, which extends `GoalModel` from the `gore` package. As previously mentioned, this class will be the root of the requirements model in the [next part](Creating a simulation, part 2. The model) of the tutorial.
 
 ![Setting the basic information for the scheduler EPackage using Eclipse's ECore editor.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/ecore-editor-scheduler-full-model.png)
 
@@ -63,6 +67,7 @@ Continue these steps until you have the full meta-model (tip: you can copy & pas
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="scheduler" nsURI="http://disi.unitn.it/zanshin/1.0/scheduler"
     nsPrefix="scheduler">
+  <eClassifiers xsi:type="ecore:EClass" name="SchedulerGoalModel" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//GoalModel"/>
   <eClassifiers xsi:type="ecore:EClass" name="G_SchedMeet" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
   <eClassifiers xsi:type="ecore:EClass" name="T_CharactMeet" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
   <eClassifiers xsi:type="ecore:EClass" name="G_CollectTime" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
@@ -96,5 +101,51 @@ Continue these steps until you have the full meta-model (tip: you can copy & pas
   <eClassifiers xsi:type="ecore:EClass" name="Q_Sched1Day" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//QualityConstraint"/>
 </ecore:EPackage>
 ```
+
+
+Adding the elements responsible for adaptation
+----------------------------------------------
+
+Notice that in the previous section we have declared only the basic GORE elements of the model: goals, tasks, domain assumptions, softgoals and quality constraints. A model that results from applying the _Zanshin_ approach, such as the Meeting Scheduler model at the beginning of this page, contains also other elements necessary for runtime adaptation: 
+
+* _Awareness Requirements_ (_AwReqs_): define what should be monitored in order to trigger adaptation actions. In the Meeting Scheduler model, they are represented as circles pointing to the elements they refer to. The complete specification of _AwReqs_ for the Meeting Scheduler example can be seen in Table 4.3 (page 110) of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/);
+
+* _System parameters_ (_Control Variables_ and _Variation Points_): define parameters of the system that can be changed at runtime in order to try to improve the system's indicators, i.e., the success of the monitored _AwReqs_. _Control Variables_ are denoted in the model as diamonds connected to some GORE element, whereas _Variation Points_ are OR-refinements in the model with a _VP#_ label attached to them. A description of each of these _parameters_ can also be found in [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/): numeric parameters in Section 4.1.2 (page 94) and enumerated parameters in Section 4.1.3 (page 96);
+
+* _Differential equations_: relate parameters to indicators, explaining how a change in a given parameter should affect a given indicator, in a qualitative way. They are not shown graphically in the Meeting Scheduler model. For a full specification, see Table 4.1 (page 100) of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/);
+
+* _Evolution Requirements_ (_EvoReqs_): also not shown explicitly in the model, but listed in Table 4.3 alongside _AwReqs_, _EvoReqs_ specify precisely what to do in case of _AwReq_ failures. Such specification is done by means of adaptation strategies, one of which could be to use an adaptation algorithm based on the aforementioned differential equations. As explained in section 6.3 (page 133) of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/), an ECA-based algorithm is responsible for applying the strategies, thus _applicability_ and _resolution conditions_ should also be specified.
+
+As with the basic part of the model, all this information is also broken down in two parts: one of which is represented in the meta-model, the other in the instantiated model. More precisely, _AwReqs_ and _parameters_ should be listed in the meta-model, whereas _differential equations_, _adaptation strategies_ and other details on the relationship of these elements with other elements of the model will be added later, in the requirements model.
+
+```XML
+  <eClassifiers xsi:type="ecore:EClass" name="AR1" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR2" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR3" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR4" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR5" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR6" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR7" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR8" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR9" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR10" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR11" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR12" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR13" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="AR14" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CV_FhM" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CV_RfM" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CV_MCA" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CV_RF" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CV_VPA" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="VP1" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="VP2" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="VP3" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="VP4" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+  <eClassifiers xsi:type="ecore:EClass" name="VP5" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
+```
+
+As before, one can choose to represent only the elements used in the simulations that will be build, coming back to this step of the process when needed. We chose to represent all elements in the meta-model, but in the next step, when details on these elements relations among themselves are specified, we will focus only in the simulations that will be actually built.
+
 
 Next: [create a requirements model](Creating a simulation, part 2. The model)
