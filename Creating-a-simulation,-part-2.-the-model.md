@@ -78,7 +78,60 @@ The image below shows the new Eclipse instance with a customized editor for requ
 Defining the goal graph:
 ------------------------
 
-Work in progress...
+The first step in creating a requirements model is representing the goal graph, i.e., the root goal and its refinements towards leaf-level tasks. For the Meeting Scheduler, the root goal is _Schedule meetings_, which was represented in the meta-model as the class `G_SchedMeet`. To set it as the root goal of the model we've just created, right-click the _Goal Model_ element and choose the menu _New Child -> GSched Meet_ (in your case, replace _GSched Meet_ with the class that corresponds to your root goal). The figure below shows this selection.
+
+![Adding the root goal to the Meeting Scheduler's model using the customized model editor.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/custom-model-editor-scheduler-rootgoal.png)
+
+Refining goals follows the same process of right-clicking the element and choosing the appropriate child from the _New Child_ menu. This menu will show not only your system's specific elements (defined in the meta-model that you created) but also _Zanshin_ generic elements (defined in the base meta-models). However, you should not use the base elements, only your own.
+
+Goals are by default AND-refined. The refinement type is shown in the customized editor next to the goal's name and can be changed by selecting the goal, going to Eclipse's _Properties_ view (if not showing, use the _Windows -> Show View_ menu) and changing the value of the _Refinement Type_ property. The figure below shows the change being made for the _Collect timetables_ goal of the Meeting Scheduler.
+
+![Changing the refinement type of a goal from AND to OR in the customized model editor for the Meeting Scheduler.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/custom-model-editor-scheduler-refinement.png)
+
+Continue adding children and changing the refinement type until you have your system's basic goal tree. The figure below shows the result for the Meeting Scheduler and its source code can be seen below the figure. Next, we complete the base model with softgoals and quality constraints.
+
+![Changing the refinement type of a goal from AND to OR in the customized model editor for the Meeting Scheduler.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/custom-model-editor-scheduler-basegoaltree.png)
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<scheduler:SchedulerGoalModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:scheduler="http://disi.unitn.it/zanshin/1.0/scheduler">
+  <rootGoal xsi:type="scheduler:G_SchedMeet">
+    <children xsi:type="scheduler:T_CharactMeet"/>
+    <children xsi:type="scheduler:G_CollectTime" refinementType="or">
+      <children xsi:type="scheduler:T_CallPartic"/>
+      <children xsi:type="scheduler:T_EmailPartic"/>
+      <children xsi:type="scheduler:G_CollectAuto">
+        <children xsi:type="scheduler:D_ParticUseCal"/>
+        <children xsi:type="scheduler:T_CollectCal"/>
+      </children>
+    </children>
+    <children xsi:type="scheduler:G_FindRoom" refinementType="or">
+      <children xsi:type="scheduler:G_UseLocal">
+        <children xsi:type="scheduler:G_FindLocal" refinementType="or">
+          <children xsi:type="scheduler:T_GetSuggest"/>
+          <children xsi:type="scheduler:T_ListAvail"/>
+        </children>
+        <children xsi:type="scheduler:D_LocalAvail"/>
+        <children xsi:type="scheduler:G_BookRoom" refinementType="or">
+          <children xsi:type="scheduler:T_UseAvail"/>
+          <children xsi:type="scheduler:T_CancelLess"/>
+        </children>
+      </children>
+      <children xsi:type="scheduler:T_CallPartner"/>
+      <children xsi:type="scheduler:T_CallHotel"/>
+    </children>
+    <children xsi:type="scheduler:G_ChooseSched" refinementType="or">
+      <children xsi:type="scheduler:T_SchedManual"/>
+      <children xsi:type="scheduler:T_SchedSystem"/>
+    </children>
+    <children xsi:type="scheduler:G_ManageMeet" refinementType="or">
+      <children xsi:type="scheduler:T_CancelMeet"/>
+      <children xsi:type="scheduler:T_CancelMeet"/>
+    </children>
+  </rootGoal>
+</scheduler:SchedulerGoalModel>
+```
+
 
 
 Next: [create and run a simple Simulation class](Creating a simulation, part 3. A simple Simulation class)
