@@ -42,7 +42,7 @@ To do this, you have to create a new project for model generation, have Eclipse 
 > At this point there is a problem. Although it looks like Eclipse launched the editor properly, there is a conflict between the meta-models included in the EMF project and the original ones included in _Zanshin's_ `core` bundle. Moreover, since we have included the `core` bundle in Eclipse itself in the [first part](Creating a simulation, part 1. The meta model) of the tutorial, Eclipse loads it, together with its dependencies, and attempts to put _Zanshin_ in operations, which at this point doesn't work. The solution is to customize the launch configuration, removing _Zanshin_ from it, which will be done next.
 
 
-** (III) Fixing the editor's launch configuration:**
+**(III) Fixing the editor's launch configuration:**
 
 1. Click on the menu _Run -> Run Configurations_;
 
@@ -55,7 +55,7 @@ To do this, you have to create a new project for model generation, have Eclipse 
 5. Click _Apply_, then _Run_. The new Eclipse instance with the customized editor should now run without problems.
 
 
-** (IV) Create the model in the customized editor:**
+**(IV) Create the model in the customized editor:**
 
 1. In the new instance, create a new generic project by clicking the menu _File -> New -> Project..._ and selecting the _Project_ item inside the _General_ category. Follow the wizard and give your generic project any name you want (e.g., `SchedulerModel`). Notice (and memorize) the location of this Eclipse instance's workspace. It should be something like `<your-original-workspace/runtime-EclipseApplication`. After you're done editing your model, you should copy it from your generic project inside this instance's workspace into the `zanshin-simulations` project in the original Eclipse's workspace;
 
