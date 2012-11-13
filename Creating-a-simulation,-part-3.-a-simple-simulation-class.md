@@ -177,4 +177,6 @@ exit
 さようなら (Goodbye!)
 ```
 
+Remember you have to have the _Zanshin_ framework running otherwise the A-CAD simulations (which are complete simulations) won't be properly loaded, crashing the Simulation Manager and the Console (better handling of errors hasn't been implemented and is also part of future work). As an alternative to running _Zanshin_, you could at this point disable all simulations but the ones we have just created, by placing a `#` character in front of their definitions in the `simulation.properties` file. However, after the [next step](Creating a simulation, part 4. Simulation initialization) of the tutorial, we will need _Zanshin_ also for the simulations we are currently developing so you might as well get used to running it...
+
 Next: [implement proper initialization of your simulation](Creating a simulation, part 4. Simulation initialization)
