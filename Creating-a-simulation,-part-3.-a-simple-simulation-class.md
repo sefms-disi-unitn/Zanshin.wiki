@@ -53,11 +53,128 @@ The `AbstractSimulation` class accomplishes `hasFinished()` and `reset()` trivia
 Therefore, a simulation that extends `AbstractSimulation` only has to implement the two aforementioned methods (`getLock()` and `doInit()`) and, in its initialization method, it should add to the attribute `parts` (the list of simulation parts, which is already instantiated by `AbstractSimulation`) the different parts of the simulation. Let's see that in practice next.
 
 
-Creating a Simulation for the Meeting Scheduler
------------------------------------------------
+Creating a Simulation skeleton
+------------------------------
 
-Work in progress...
+We will finally start implementing our simulation class by creating a skeleton implementation that will just print messages in the standard output. In the remainder of the tutorial we will replace this mock implementation with a real simulation that uses _Zanshin_. Let's first remember the two simulations we are going to implement for the Meeting Scheduler in this tutorial, described in the [previous step](Creating a simulation, part 2. The model) of the tutorial:
+
+1. _AR1_ specifies that task _Characterize Meeting_ should never fail. At runtime, this task fails and _AR1's_ adaptation strategies are to retry the task in 5 seconds (applicable at most twice per user session) or, if that fails, abort;
+
+2. _AR4_ is also a "never fail" _AwReq_, but targeting goal _Find a suitable room_. At runtime, one of its descendant leaf elements fails, propagating the failure also to the goal. _AR4's_ adaptation strategy is to use reconfiguration.
+
+In the [first part](Creating a simulation, part 1. The meta model) of this tutorial, we have already created a package in the `zanshin-simulation` project to hold our meta-model (`it.unitn.disi.zanshin.simulation.cases.scheduler` in the case of the Meeting Scheduler). Create new classes for your simulations inside this package. In our case, the classes `SchedulerAR1FailureSimulation` and `SchedulerAR4FailureSimulation` were created. All simulation classes should extend `it.unitn.disi.zanshin.simulation.cases.AbstractSimulation`.
+
+The skeleton code for the AR1 failure simulation of the Meeting Scheduler is shown in the listing below. The skeleton for the AR4 failure simulation is exactly like it, replacing occurrences of `AR1` with `AR4`.
+
+```java
+package it.unitn.disi.zanshin.simulation.cases.scheduler;
+
+import it.unitn.disi.zanshin.simulation.cases.AbstractSimulation;
+import it.unitn.disi.zanshin.simulation.cases.SimulationPart;
+
+public class SchedulerAR1FailureSimulation extends AbstractSimulation {
+	private Object lock = new Object();
+
+	/** @see it.unitn.disi.zanshin.simulation.cases.Simulation#getLock() */
+	@Override
+	public Object getLock() {
+		return lock;
+	}
+	
+	/** @see it.unitn.disi.zanshin.simulation.cases.AbstractSimulation#doInit() */
+	@Override
+	protected void doInit() throws Exception {
+		// Initializes the simulation.
+		System.out.println("Initializing Meeting Scheduler simulation of AR1 failing...");
+		
+		// Adds the first part of the simulation to the list.
+		parts.add(new SimulationPart() {
+			@Override
+			public boolean shouldWait() {
+				return false;
+			}
+			
+			@Override
+			public void run() throws Exception {
+				System.out.println("First part of the Scheduler/AR1 simulation running...");
+			}
+		});
+		
+		// Adds the first part of the simulation to the list.
+		parts.add(new SimulationPart() {
+			@Override
+			public boolean shouldWait() {
+				return false;
+			}
+			
+			@Override
+			public void run() throws Exception {
+				System.out.println("Second part of the Scheduler/AR1 simulation running...");
+			}
+		});
+	}
+}
+```
 
 
+Registering the simulation
+--------------------------
+
+As previously mentioned, for a simulation to be loaded by the Simulation Manager, you have to register it in the `simulation.properties` file. If you open this file, you will see some simulations already registered, for example, the initial A-CAD simulations:
+
+```properties
+# Case 01: A-CAD as target system, a failure in AR15 for an instance of goal "Register Call".
+cases.1.name = A-CAD Simulation - AR15 Failure - "Register Call", instance
+cases.1.simulationClass = it.unitn.disi.zanshin.simulation.cases.acad.AcadAR15FailureSimulation
+
+# Case 02: A-CAD as target system, a failure in AR11 for an instance of quality constraint "Dispatching occurs in 3 min".
+cases.2.name = A-CAD Simulation - AR11 Failure - "Dispatching occurs in 3 min", instance
+cases.2.simulationClass = it.unitn.disi.zanshin.simulation.cases.acad.AcadAR11FailureSimulation
+```
+
+As you can probably guess, to register a new simulation you should provide properties with keys `cases.#.name` and `cases.#.simulationClass`, where `#` should be replaced by a number that hasn't yet been used (preferably, we should increment the last used number and use that). The `name` key should be associated with the user-friendly name of the simulation, whereas the `simulationClass` key should be associated with the fully-qualified name of the a class that implements `Simulation` (or, in our case, extends `AbstractSimulation`, which also works).
+
+So, in the case of the meeting scheduler, the two simulation skeletons were registered in the Manager by adding the following lines to the `simulation.properties` file:
+
+```properties
+# Case 03: Meeting Scheduler as target system, a failure of AR1 for an instance of "Characterize Meeting" task.
+cases.3.name = Meeting Scheduler Simulation - AR1 Failure - "Characterize meeting", instance
+cases.3.simulationClass = it.unitn.disi.zanshin.simulation.cases.scheduler.SchedulerAR1FailureSimulation
+
+# Case 04: Meeting Scheduler as target system, a failure of AR4 for an instance of "Find a suitable room" goal.
+cases.4.name = Meeting Scheduler Simulation - AR4 Failure - "Find a suitable room", instance
+cases.4.simulationClass = it.unitn.disi.zanshin.simulation.cases.scheduler.SchedulerAR4FailureSimulation
+```
+
+After that, if you run the Simulation Console (again, refer to [[How to run Zanshin simulations]]), you should be able to see and run your simulation skeletons, like the example console output below shows:
+
+```
+残心へようこそ (Welcome to Zanshin!)
+
+Initializing simulations, please wait...
+
+Initializing Meeting Scheduler simulation of AR1 failing...
+Initializing Meeting Scheduler simulation of AR4 failing...
+Done. If you need assistance, use the 'help' command.
+
+list
+#	Simulation
+1	A-CAD Simulation - AR15 Failure - "Register Call", instance
+2	A-CAD Simulation - AR11 Failure - "Dispatching occurs in 3 min", instance
+3	Meeting Scheduler Simulation - AR1 Failure - "Characterize meeting", instance
+4	Meeting Scheduler Simulation - AR4 Failure - "Find a suitable room", instance
+
+sim 3
+First part of the Scheduler/AR1 simulation running...
+Second part of the Scheduler/AR1 simulation running...
+
+sim 4
+First part of the Scheduler/AR4 simulation running...
+Second part of the Scheduler/AR4 simulation running...
+
+exit
+
+さようなら (Goodbye!)
+```
 
 Next: [implement proper initialization of your simulation](Creating a simulation, part 4. Simulation initialization)
