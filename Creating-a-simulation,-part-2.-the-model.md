@@ -75,8 +75,8 @@ The image below shows the new Eclipse instance with a customized editor for requ
 ```
 
 
-Defining the goal graph:
-------------------------
+Defining the goal graph
+-----------------------
 
 The first step in creating a requirements model is representing the goal graph, i.e., the root goal and its refinements towards leaf-level tasks. For the Meeting Scheduler, the root goal is _Schedule meetings_, which was represented in the meta-model as the class `G_SchedMeet`. To set it as the root goal of the model we've just created, right-click the _Goal Model_ element and choose the menu _New Child -> GSched Meet_ (in your case, replace _GSched Meet_ with the class that corresponds to your root goal). The figure below shows this selection.
 
@@ -132,6 +132,86 @@ Continue adding children and changing the refinement type until you have your sy
 </scheduler:SchedulerGoalModel>
 ```
 
+
+Adding softgoals and quality constraints
+----------------------------------------
+
+Softgoals are added to the model just like any other goal: as the child of an existing goal already in the model. Although in the figure at the beginning of the page the Meeting Scheduler's softgoals are floating around the model, disconnected from any other element but their quality constraints, in the EMF model they will be added as children of the root goal.
+
+Another difference is the refinement relation between softgoals and their quality constraints: you'd expect this to be the same parent-child refinement relation that is used among goals or between goals and tasks, but in the base meta-models it hasn't been implemented like this. In the future, we plan to fix the base meta-models to behave as described in Section 2.1.3 (page 32) of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/).
+
+Therefore, add all your softgoals and quality constraints directly as children of your root goal. Then, select each of your quality constraints, one at a time, and change the _Softgoal_ attribute in the _Properties_ view to point to the appropriate softgoal. Below, we show the result of adding softgoal and quality constraints to the Meeting Scheduler's model. The remainder of the goal tree is omitted, replaced by a comment with points of ellipsis `<!-- ... -->`.
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<scheduler:SchedulerGoalModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:scheduler="http://disi.unitn.it/zanshin/1.0/scheduler">
+  <rootGoal xsi:type="scheduler:G_SchedMeet">
+    
+    <!-- ... -->
+    
+    <children xsi:type="scheduler:S_LowCost" constraints="//@rootGoal/@children.8"/>
+    <children xsi:type="scheduler:S_GoodPartic" constraints="//@rootGoal/@children.9"/>
+    <children xsi:type="scheduler:S_FastSched" constraints="//@rootGoal/@children.10"/>
+    <children xsi:type="scheduler:Q_CostLess100" softgoal="//@rootGoal/@children.5"/>
+    <children xsi:type="scheduler:Q_Min90pctPart" softgoal="//@rootGoal/@children.6"/>
+    <children xsi:type="scheduler:Q_Sched1Day" softgoal="//@rootGoal/@children.7"/>
+  </rootGoal>
+</scheduler:SchedulerGoalModel>
+```
+
+Notice how EMF references other parts of the file: the quality constraint `Q_CostLess100` refers to `softgoal` `//@rootGoal/@children.5` which means "the 6th child (count starts from 0) of the element who is associated to the `rootGoal` property of the root of the XML file". If you go back to the `<rootGoal />` tag and check the 6th element directly under it, you will see that it is indeed the softgoal `S_LowCost`, to which this constraint should in fact refer. In the future, if you decide to write these models by hand, you should get used to this sort of XML reference.
+
+
+Adding _AwReqs_ for the chosen simulations
+------------------------------------------
+
+After the base goal graph has been defined, the next step is to add the _Awareness Requirements_. From this point onwards, we will focus only on two simulations that will be implemented in this tutorial. They are based on the full specification of the Meeting Scheduler provided in Table 4.3 (page 110) of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/), but have been slightly altered for simplification:
+
+1. _AR1_ specifies that task _Characterize Meeting_ should never fail. At runtime, this task fails and _AR1's_ adaptation strategies are to retry the task in 5 seconds (applicable at most twice per user session) or, if that fails, abort;
+
+2. _AR4_ is also a "never fail" _AwReq_, but targeting goal _Find a suitable room_. At runtime, one of its descendant leaf elements fails, propagating the failure also to the goal. _AR4's_ adaptation strategy is to use _Qualia_ (see Section 4.2, page 99, of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/)) as a reconfiguration algorithm (parameters that can be changed will be provided later).
+
+As with softgoals and quality constraints, _AwReqs_ are added as children of the root goal. However, their configuration is a bit more complicated, as we need to specify:
+
+* The requirement to which the _AwReq_ refers (their _target_ ): select the _AwReq_ and, at the _Properties_ view, change the _Target_ attribute to point to one of the model's elements. For instance, in the Meeting Scheduler, _AR1_ points to _TCaract Meet_;
+
+* Their resolution condition: the class that specifies how the ECA-based adaptation algorithm decides when an adaptation session has been resolved (i.e., previous adaptation actions in response to an _AwReq_ failure have solved the problem). For this property, we usually refer to elements from the `eca` base meta-model, but users can provide their own customized implementations as well. To set a resolution condition, right-click the _AwReq_ element in the model and select the appropriate condition from the _New Child_ menu. For example, _AR1_ uses the _Simple Resolution Condition_, which deems the problem solved when the next evaluation of the _AwReq_ comes successful;
+
+* Their adaptation strategies: also from the `eca` base meta-model and also added as children of the _AwReq_ elements, adaptation strategies specify what should be done when the _AwReq_ fails. The ECA-based adaptation process will attempt them in the order they are provided in the model, so the order you add them is important. As with the resolution condition, strategies are added through the _New Child_ pop-up menu of the appropriate _AwReq_ element and their attributes should be set when required by the strategy. In the case of _AR1_ in the Meeting Scheduler, the _Retry Strategy_ was added and its _Time_ property was set to `5000` (milliseconds);
+
+* The adaptation strategies' applicability condition: for each strategy of each _AwReq_, we should specify when they are applicable, otherwise the ECA-based adaptation process would always apply the first strategy of the list, never moving on to the next. To do it, right-click the corresponding strategy element and use the _New Child_ menu to add the appropriate condition, setting its properties if necessary. Finalizing _AR1's_ example, the _Max Executions Per Session Applicability Condition_ was added under the _Retry Strategy_ and its _Max Executions_ property was set to `2`.
+
+Following the instructions above for the _AR4_ case as well, we have the following XML result for the Meeting Scheduler model. Notice that when using reconfiguration one must use the _Reconfiguration Resolution Condition_, the _Reconfiguration Strategy_ (setting the _Algorithm id_ property to `qualia`) and the _Reconfiguration Applicability Condition_. Both reconfiguration conditions allow you to specify other types of conditions as their children (in case you want to apply it a maximum of _N_ times, for example) and default to the simple conditions.
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<scheduler:SchedulerGoalModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:it.unitn.disi.zanshin.model="http://disi.unitn.it/zanshin/1.0/eca" xmlns:scheduler="http://disi.unitn.it/zanshin/1.0/scheduler">
+  <rootGoal xsi:type="scheduler:G_SchedMeet">
+    
+    <!-- ... -->
+    <children xsi:type="scheduler:AR1" target="//@rootGoal/@children.0">
+      <condition xsi:type="it.unitn.disi.zanshin.model:SimpleResolutionCondition"/>
+      <strategies xsi:type="it.unitn.disi.zanshin.model:RetryStrategy" time="5000">
+        <condition xsi:type="it.unitn.disi.zanshin.model:MaxExecutionsPerSessionApplicabilityCondition" maxExecutions="2"/>
+      </strategies>
+    </children>
+    <children xsi:type="scheduler:AR4" target="//@rootGoal/@children.2">
+      <condition xsi:type="it.unitn.disi.zanshin.model:ReconfigurationResolutionCondition"/>
+      <strategies xsi:type="it.unitn.disi.zanshin.model:ReconfigurationStrategy" algorithmId="qualia">
+        <condition xsi:type="it.unitn.disi.zanshin.model:ReconfigurationApplicabilityCondition"/>
+      </strategies>
+    </children>
+  </rootGoal>
+</scheduler:SchedulerGoalModel>
+```
+
+Notice also that the `eca` package has been added to the model, associated with the XML namespace `it.unitn.disi.zanshin.model`. You can later manually change this namespace to something easier (e.g., `eca`) if you'd like.
+
+
+Finalizing with properties and differential relations
+-----------------------------------------------------
+
+Work in progress...
 
 
 Next: [create and run a simple Simulation class](Creating a simulation, part 3. A simple Simulation class)
