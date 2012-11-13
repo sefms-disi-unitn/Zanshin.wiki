@@ -1,6 +1,6 @@
 In the [first part](Creating a simulation, part 1. The meta model) of this tutorial, we created a meta-model file using the Eclipse Modeling Framework, thus we have represented it as an Ecore file. This file is based on meta-models provided by _Zanshin_, which represent the basic elements of GORE and of the ECA-based adaptation algorithm. 
 
-The meta-model declares classes that represent elements of the Meeting Scheduler model, shown once again in the figure below: goals, tasks, domain assumptions, softgoals, quality constraints, Awareness Requirements (_AwReqs_) and system parameters.
+The meta-model declares classes that represent elements of the Meeting Scheduler model, shown once again in the figure below: goals, tasks, domain assumptions, softgoals, quality constraints, Awareness Requirements ( _AwReqs_ ) and system parameters.
 
 ![Requirements model of the Meeting Scheduler system after the Zanshin approach was applied.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/meeting-scheduler-goal-model.png)
 
@@ -16,20 +16,20 @@ In the [previous step](Creating a simulation, part 1. The meta model) of this tu
 
 To do this, you have to create a new project for model generation, have Eclipse automatically generate plug-ins that provide an editor for your models and finally tell it to run another instance of itself with these plug-ins included. Being a somewhat complicated process, we have divided the instructions in parts:
 
-**Creating the EMF project:**
+**(I) Creating the EMF project:**
 
 1. Click the menu _File -> New -> Project_ and select _EMF Project_ from the _Eclipse Modeling Framework_ category. In the next step of the wizard, give any name you'd like to your project (e.g., `SchedulerEMF`);
 
-2. At the _Select a Model Importer_ step of the wizard, select _Ecore model_ and, in the next step (_Ecore Import_), click the _Browse Workspace_ button, choosing the Ecore file you have created for you system. The figure below shows the meta-model of the Meeting Scheduler being chosen from inside the `zansin-simulations` project;
+2. At the _Select a Model Importer_ step of the wizard, select _Ecore model_ and, in the next step ( _Ecore Import_ ), click the _Browse Workspace_ button, choosing the Ecore file you have created for you system. The figure below shows the meta-model of the Meeting Scheduler being chosen from inside the `zansin-simulations` project;
 
-![Creating an EMF project based on the meta-model of the Meeting Scheduler system.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/emf-project-select-ecore.png)
-
-3. At the last page (_Package Selection_), make sure the package related to your system is checked and click _Finish_;
+3. At the last page ( _Package Selection_ ), make sure the package related to your system is checked and click _Finish_;
 
 > At this point, you might get an error from Eclipse getting "resource not found" (404) errors. I think it might be trying to connect to the URIs specified as namespace of the Ecore packages, but they don't exist. If this happens, you can click _OK_, then _Cancel_ the wizard, but the project should have been created and you should find it in your workspace.
 
+![Creating an EMF project based on the meta-model of the Meeting Scheduler system.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/emf-project-select-ecore.png)
 
-**Generating the editor plug-ins:**
+
+**(II) Generating the editor plug-ins:**
 
 1. Open the generator model file (the one with the `.genmodel` extension) that is inside the `model` folder in the newly created project;
 
@@ -42,7 +42,7 @@ To do this, you have to create a new project for model generation, have Eclipse 
 > At this point there is a problem. Although it looks like Eclipse launched the editor properly, there is a conflict between the meta-models included in the EMF project and the original ones included in _Zanshin's_ `core` bundle. Moreover, since we have included the `core` bundle in Eclipse itself in the [first part](Creating a simulation, part 1. The meta model) of the tutorial, Eclipse loads it, together with its dependencies, and attempts to put _Zanshin_ in operations, which at this point doesn't work. The solution is to customize the launch configuration, removing _Zanshin_ from it, which will be done next.
 
 
-**Fixing the editor's launch configuration:**
+** (III) Fixing the editor's launch configuration:**
 
 1. Click on the menu _Run -> Run Configurations_;
 
@@ -50,12 +50,12 @@ To do this, you have to create a new project for model generation, have Eclipse 
 
 3. At the right-hand side of the dialog, switch the the _Plug-ins_ tab and change the value of the _Launch with_ drop-down menu to _plug-ins selected below only_;
 
-4. In the list of plug-ins that shows up below, make sure all plug-ins from _Target platform_ are checked and that only plug-ins related to the EMF project (in our case, `SchedulerEMF`, `SchedulerEMF.edit`, `SchedulerEMF.editor`, `SchedulerEMF.tests`) are checked under _Workspace_;
+4. In the list of plug-ins that shows up below, make sure all plug-ins from _Target platform_ are checked and that **only** plug-ins related to the EMF project (in our case, `SchedulerEMF`, `SchedulerEMF.edit`, `SchedulerEMF.editor`, `SchedulerEMF.tests`) are checked under _Workspace_. If any _Zanshin_ bundle is checked, uncheck them;
 
 5. Click _Apply_, then _Run_. The new Eclipse instance with the customized editor should now run without problems.
 
 
-**Create the model in the customized editor:**
+** (IV) Create the model in the customized editor:**
 
 1. In the new instance, create a new generic project by clicking the menu _File -> New -> Project..._ and selecting the _Project_ item inside the _General_ category. Follow the wizard and give your generic project any name you want (e.g., `SchedulerModel`). Notice (and memorize) the location of this Eclipse instance's workspace. It should be something like `<your-original-workspace/runtime-EclipseApplication`. After you're done editing your model, you should copy it from your generic project inside this instance's workspace into the `zanshin-simulations` project in the original Eclipse's workspace;
 
