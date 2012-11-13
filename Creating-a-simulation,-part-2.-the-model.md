@@ -301,7 +301,7 @@ As can be seen from the resulting model of the Meeting Scheduler case in the las
 
 * _AwReqs_ should specify their targets the same way quality constraints and softgoals relate to one another. Pay attention when writing links such as `//@rootGoal/@children.0` as using a wrong number can cause errors that are difficult to debug;
 
-* Specify adaptation strategies and conditions under the `<children \>` tags that refer to the _AwReqs_, remember to specify also their properties when adequate;
+* Specify adaptation strategies and conditions under the `<children />` tags that refer to the _AwReqs_, remember to specify also their properties when adequate;
 
 * Write parameters inside a `<configuration />` tag directly under the root tag of the file, referring to your own parameter meta-classes and specifying their attributes when appropriate;
 
