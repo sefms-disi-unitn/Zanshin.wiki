@@ -159,7 +159,7 @@ Therefore, add all your softgoals and quality constraints directly as children o
 </scheduler:SchedulerGoalModel>
 ```
 
-Notice how EMF references other parts of the file: the quality constraint `Q_CostLess100` refers to `softgoal` `//@rootGoal/@children.5` which means "the 6th child (count starts from 0) of the element who is associated to the `rootGoal` property of the root of the XML file". If you go back to the `<rootGoal />` tag and check the 6th element directly under it, you will see that it is indeed the softgoal `S_LowCost`, to which this constraint should in fact refer. In the future, if you decide to write these models by hand, you should get used to this sort of XML reference.
+Notice how EMF references other parts of the file: the quality constraint `Q_CostLess100` refers to `softgoal` `//@rootGoal/@children.5` which means "the 6th `children` tag (count starts from 0) under the `rootGoal` tag which is directly under the root of the XML file". If you go back to the `<rootGoal />` tag and check the 6th `<children />` tag directly under it, you will see that it indeed represents the softgoal `S_LowCost`, to which this constraint refers in the model. In the future, if you decide to write these models by hand, you should get used to this sort of XML reference.
 
 
 Adding _AwReqs_ for the chosen simulations
@@ -208,10 +208,83 @@ Following the instructions above for the _AR4_ case as well, we have the followi
 Notice also that the `eca` package has been added to the model, associated with the XML namespace `it.unitn.disi.zanshin.model`. You can later manually change this namespace to something easier (e.g., `eca`) if you'd like.
 
 
-Finalizing with properties and differential relations
+Finalizing with parameters and differential relations
 -----------------------------------------------------
 
-Work in progress...
+In the Meeting Scheduler's second simulation, we'd like to use the reconfiguration strategy to adapt. According to the differential relations of the Meeting Scheduler (see Table 4.1, page 100, of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/)), two parameters can help with indicator ( _AwReq_ ) _AR4_: _RfM_ (number of Rooms for Meetings) and _VP2_ (choice of child to satisfy goal _Find a suitable room_: local, partner or hotel). We will, therefore, add to the model only these two parameters and the differential relations that relate them to _AR4_.
 
+Differently from other model elements so far, parameters and differential relations are added directly under the root of the model, i.e., the _Goal Model_ element. Parameters, however, require that you first add a child (right-click the _Goal Model_ element and use the _New Child_ menu) of class _Configuration_, then you can add many parameters as children of this class. Be sure, however, to add instances of the parameter meta-classes that were defined in your own meta-model (e.g., for the Meeting Scheduler, `CV_RfM` and `VP2`) and not the generic _Parameter_ class defined in the `gore` base meta-model.
+
+Some parameters also require that you set their _Unit_ and _Value_ attributes. For example, parameter `CV_RfM` of the Meeting Scheduler starts with _Value_ `5` and has as increment _Unit_ the amount of `1` room. Moreover, in the case of numeric parameters (like _RfM_ ), the _Metric_ attribute should be changed from the default _enumerated_ value to either _integer_ or _real_ (the former, in our case). `VP2`, being a variation point, doesn't require the setting of any property.
+
+Relations, in their turn, can be added directly under _Goal Model_ by selecting the _Differential Relation_ element in the _Goal Model's New Child_ pop-up menu. For each relation, you must specify the _Indicator_ (an _AwReq_, e.g., _AR4_ ) and _Parameter_ (e.g., `CV_RfM`) that are related. Also, check if default values `gt` (meaning _greater than_ ) for _Operator_ and `0.0` for _Value_ are correct or need to be adjusted. Finally, if the relation contains lower and/or upper bounds, they should be specified in the appropriate attributes.
+
+This finalizes our example and, thus, the final model for the Meeting Scheduler is provided in full below. Notice that the two `<relations />` tags correspond to differential relations _∆(AR4/RfM)[0,10] > 0_ and _∆(AR4/VP2) > 0_, which are based on the Meeting Scheduler's specification (see Table 4.1, page 100, of [Vítor's thesis](http://eprints-phd.biblio.unitn.it/809/)).
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<scheduler:SchedulerGoalModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:it.unitn.disi.zanshin.model="http://disi.unitn.it/zanshin/1.0/eca" xmlns:scheduler="http://disi.unitn.it/zanshin/1.0/scheduler">
+  <rootGoal xsi:type="scheduler:G_SchedMeet">
+    <children xsi:type="scheduler:T_CharactMeet"/>
+    <children xsi:type="scheduler:G_CollectTime" refinementType="or">
+      <children xsi:type="scheduler:T_CallPartic"/>
+      <children xsi:type="scheduler:T_EmailPartic"/>
+      <children xsi:type="scheduler:G_CollectAuto">
+        <children xsi:type="scheduler:D_ParticUseCal"/>
+        <children xsi:type="scheduler:T_CollectCal"/>
+      </children>
+    </children>
+    <children xsi:type="scheduler:G_FindRoom" refinementType="or">
+      <children xsi:type="scheduler:G_UseLocal">
+        <children xsi:type="scheduler:G_FindLocal" refinementType="or">
+          <children xsi:type="scheduler:T_GetSuggest"/>
+          <children xsi:type="scheduler:T_ListAvail"/>
+        </children>
+        <children xsi:type="scheduler:D_LocalAvail"/>
+        <children xsi:type="scheduler:G_BookRoom" refinementType="or">
+          <children xsi:type="scheduler:T_UseAvail"/>
+          <children xsi:type="scheduler:T_CancelLess"/>
+        </children>
+      </children>
+      <children xsi:type="scheduler:T_CallPartner"/>
+      <children xsi:type="scheduler:T_CallHotel"/>
+    </children>
+    <children xsi:type="scheduler:G_ChooseSched" refinementType="or">
+      <children xsi:type="scheduler:T_SchedManual"/>
+      <children xsi:type="scheduler:T_SchedSystem"/>
+    </children>
+    <children xsi:type="scheduler:G_ManageMeet" refinementType="or">
+      <children xsi:type="scheduler:T_CancelMeet"/>
+      <children xsi:type="scheduler:T_CancelMeet"/>
+    </children>
+    <children xsi:type="scheduler:S_LowCost" constraints="//@rootGoal/@children.8"/>
+    <children xsi:type="scheduler:S_GoodPartic" constraints="//@rootGoal/@children.9"/>
+    <children xsi:type="scheduler:S_FastSched" constraints="//@rootGoal/@children.10"/>
+    <children xsi:type="scheduler:Q_CostLess100" softgoal="//@rootGoal/@children.5"/>
+    <children xsi:type="scheduler:Q_Min90pctPart" softgoal="//@rootGoal/@children.6"/>
+    <children xsi:type="scheduler:Q_Sched1Day" softgoal="//@rootGoal/@children.7"/>
+    <children xsi:type="scheduler:AR1" target="//@rootGoal/@children.0">
+      <condition xsi:type="it.unitn.disi.zanshin.model:SimpleResolutionCondition"/>
+      <strategies xsi:type="it.unitn.disi.zanshin.model:RetryStrategy" time="5000">
+        <condition xsi:type="it.unitn.disi.zanshin.model:MaxExecutionsPerSessionApplicabilityCondition" maxExecutions="2"/>
+      </strategies>
+    </children>
+    <children xsi:type="scheduler:AR4" target="//@rootGoal/@children.2">
+      <condition xsi:type="it.unitn.disi.zanshin.model:ReconfigurationResolutionCondition"/>
+      <strategies xsi:type="it.unitn.disi.zanshin.model:ReconfigurationStrategy" algorithmId="qualia">
+        <condition xsi:type="it.unitn.disi.zanshin.model:ReconfigurationApplicabilityCondition"/>
+      </strategies>
+    </children>
+  </rootGoal>
+  <configuration>
+    <parameters xsi:type="scheduler:CV_RfM" unit="1" value="5" metric="integer"/>
+    <parameters xsi:type="scheduler:VP2"/>
+  </configuration>
+  <relations indicator="//@rootGoal/@children.12" parameter="//@configuration/@parameters.0" lowerBound="0" upperBound="10"/>
+  <relations indicator="//@rootGoal/@children.12" parameter="//@configuration/@parameters.1"/>
+</scheduler:SchedulerGoalModel>
+```
+
+The model above is ready to be used in a _Zanshin_ simulation.
 
 Next: [create and run a simple Simulation class](Creating a simulation, part 3. A simple Simulation class)
