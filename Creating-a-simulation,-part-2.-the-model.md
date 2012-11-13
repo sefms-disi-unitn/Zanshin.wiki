@@ -285,6 +285,27 @@ This finalizes our example and, thus, the final model for the Meeting Scheduler 
 </scheduler:SchedulerGoalModel>
 ```
 
-The model above is ready to be used in a _Zanshin_ simulation.
+The model above is ready to be used in a _Zanshin_ simulation. You can now quit the new Eclipse instance with the customized editor and return to your original Eclipse for RCP installation.
+
+
+Writing the model "by hand"
+---------------------------
+
+As can be seen from the resulting model of the Meeting Scheduler case in the last listing above, the resulting model could also be done manually, without any support from Eclipse. Just write the XML file based on the meta-models (yours and _Zanshin's_), paying attention to the following details:
+
+* The root tag of the file should refer to the class in your meta-model that extends the `GoalModel` class in the `gore` meta-model;
+
+* In the root tag, define the appropriate namespaces: other than XMI and XSI namespaces, define one for your own classes (using the value of the `nsURI` property of the `EPackage` tag of your meta-model's XML, i.e., the `.ecore` file) and, if appropriate, one for the `gore` and `eca` packages (URIs are, respectively, `http://disi.unitn.it/zanshin/1.0/gore` and `http://disi.unitn.it/zanshin/1.0/eca`);
+
+* Define goals, tasks, domain assumptions, softgoals, quality constraints and _AwReqs_ in a tree-like structure, starting from a `<rootGoal />` tag and descending using `<children />` tags. Specify as `xsi:type` attributes the class of each requirement, using classes from your meta-model. Note that the softgoal--quality constraint relation is different (read "Adding softgoals and quality constraints" above for the explanation);
+
+* _AwReqs_ should specify their targets the same way quality constraints and softgoals relate to one another. Pay attention when writing links such as `//@rootGoal/@children.0` as using a wrong number can cause errors that are difficult to debug;
+
+* Specify adaptation strategies and conditions under the `<children \>` tags that refer to the _AwReqs_, remember to specify also their properties when adequate;
+
+* Write parameters inside a `<configuration />` tag directly under the root tag of the file, referring to your own parameter meta-classes and specifying their attributes when appropriate;
+
+* Finally, write differential relations using `<relations />` tags also directly under the root tag of the file, referring to an _AwReq_ element as `indicator`, a parameter element as `parameter` and specifying other properties (such as lower and upper bound) when necessary.
+
 
 Next: [create and run a simple Simulation class](Creating a simulation, part 3. A simple Simulation class)
