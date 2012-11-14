@@ -122,7 +122,7 @@ Responding to such instructions is the topic of the [next part](Creating a simul
 Second simulation: _AR4_ and goal _Find a suitable room_
 --------------------------------------------------------
 
-If you analyzed _Zanshin's_ log for the previous simulation, you may have noticed that when we notified the framework that a task (in our case, `T_CharactMeet`) has been started, _Zanshin_ propagated the start to its parent (`G_SchedMeet`). The framework's base meta-model (the `gore` package) contains rules for propagating all life-cycle methods, including verifying if a goal has been satisfied or denied depending on its refinement type (_AND_ or _OR_).
+If you analyzed _Zanshin's_ log for the previous simulation, you may have noticed that when we notified the framework that a task (in our case, `T_CharactMeet`) has been started, _Zanshin_ propagated the start to its parent (`G_SchedMeet`). The framework's base meta-model (the `gore` package) contains rules for propagating all life-cycle methods, including verifying if a goal has been satisfied or denied depending on its refinement type ( _AND_ or _OR_ ).
 
 In this next simulation, we will see that in action again in a more interesting setting. The goal that is the target of our _AwReq AR4_ has a somewhat large subtree, being AND-refined into a sub-goal and two tasks. To make this goal fail, we will need to make all of its children fail. This is accomplished by the following code (again, we show only the part of the `doInit()` method of class `SchedulerAR4FailureSimulation` after the system has been registered):
 
