@@ -41,7 +41,7 @@ Moreover, target system models are stored in files in the _classpath_ of the `za
 
 Following what has been done in the A-CAD simulations, then, we could start actually implementing our own simulations by creating two new classes: a simulated target system (which for the Meeting Scheduler we will call `SchedulerSimulatedTargetSystem`) and an abstract class for our simulations which provides a method for target system registration (which in our case will be `AbstractSchedulerSimulation`). Their source code is provided next.
 
-```Java
+```java
 package it.unitn.disi.zanshin.simulation.cases.scheduler;
 
 import it.unitn.disi.zanshin.simulation.SimulatedTargetSystem;
@@ -57,7 +57,7 @@ public class SchedulerSimulatedTargetSystem extends SimulatedTargetSystem {
 }
 ```
 
-```Java
+```java
 package it.unitn.disi.zanshin.simulation.cases.scheduler;
 
 import it.unitn.disi.zanshin.simulation.Logger;
@@ -115,7 +115,7 @@ Now that the common registration procedure for all our (Meeting Scheduler) simul
 
 2. Change your concrete simulation classes to extend your abstract simulation class and to call its `registerTargetSystem()` method at their `doInit()` method (replace the `System.out.println()` we had there earlier at the beginning of the method). The result for `SchedulerAR1FailureSimulation` can be seen below. The implementation for `SchedulerAR4FailureSimulation` is obviously similar.
 
-```Java
+```java
 package it.unitn.disi.zanshin.simulation.cases.scheduler;
 
 import it.unitn.disi.zanshin.simulation.cases.SimulationPart;
