@@ -35,8 +35,138 @@ Taking the Meeting Scheduler's first simulation as an example, what we have to d
 Registering your system in _Zanshin_
 ------------------------------------
 
-If 
+We have two simulations in our Meeting Scheduler example, but registration only has to be performed once. This suggests we create one more level in the simulation's hierarchy, following what has already been done, for example, for the A-CAD simulations (see `it.unitn.disi.zanshin.simulation.cases.acad.AbstractAcadSimulation`). 
+
+Moreover, target system models are stored in files in the _classpath_ of the `zanshin-simulations` project, but `ZanshinRemote` expects only their contents. Extracting contents of models from files given their paths in the _classpath_ would be useful for any simulation and, therefore, a method for target system registration --- also called `registerTargetSystem()` --- that accepts paths to the models instead of their contents is provided in class `it.unitn.disi.zanshin.simulation.SimulationUtils`.
+
+Following what has been done in the A-CAD simulations, then, we could start actually implementing our own simulations by creating two new classes: a simulated target system (which for the Meeting Scheduler we will call `SchedulerSimulatedTargetSystem`) and an abstract class for our simulations which provides a method for target system registration (which in our case will be `AbstractSchedulerSimulation`). Their source code is provided next.
+
+```Java
+package it.unitn.disi.zanshin.simulation.cases.scheduler;
+
+import it.unitn.disi.zanshin.simulation.SimulatedTargetSystem;
+
+public class SchedulerSimulatedTargetSystem extends SimulatedTargetSystem {
+	/** The object in which the simulation thread is sleeping, and therefore used to "wake it up". */
+	private Object lock;
+
+	/** Constructor. */
+	public SchedulerSimulatedTargetSystem(Object lock) {
+		this.lock = lock;
+	}
+}
+```
+
+```Java
+package it.unitn.disi.zanshin.simulation.cases.scheduler;
+
+import it.unitn.disi.zanshin.simulation.Logger;
+import it.unitn.disi.zanshin.simulation.SimulationUtils;
+import it.unitn.disi.zanshin.simulation.cases.AbstractSimulation;
+
+import java.io.IOException;
+
+public abstract class AbstractSchedulerSimulation extends AbstractSimulation {
+	private static final Logger log = new Logger(AbstractSchedulerSimulation.class);
+
+	protected static final String BASE_PATH = AbstractSchedulerSimulation.class.getPackage().getName().replace('.', '/') + '/';
+
+	protected static final String META_MODEL_FILE_PATH = BASE_PATH + "scheduler.ecore"; //$NON-NLS-1$
+
+	protected static final String MODEL_FILE_PATH = BASE_PATH + "model.scheduler"; //$NON-NLS-1$
+
+	protected static Object lock = new Object();
+
+	protected String targetSystemId;
+
+	protected Long sessionId;
+
+	protected void registerTargetSystem() throws IOException {
+		// Registers the A-CAD as target system in Zanshin, if not already registered.
+		log.info("Registering the Meeting Scheduler as a target system in Zanshin..."); //$NON-NLS-1$
+		targetSystemId = SimulationUtils.registerTargetSystem(zanshin, new SchedulerSimulatedTargetSystem(lock), META_MODEL_FILE_PATH, MODEL_FILE_PATH);
+		log.info("Target system registered as: {0}", targetSystemId); //$NON-NLS-1$
+	}
+
+	/** @see it.unitn.disi.zanshin.simulation.cases.Simulation#getLock() */
+	@Override
+	public Object getLock() {
+		return lock;
+	}
+}
+```
+
+We will explain more about how the simulated target system works in the [last part](Creating a simulation, part 6. Simulate adaptation) of the tutorial. For now, just know that it has to implement the interface `it.unitn.disi.zanshin.simulation.SimulatedTargetSystem` and that it will need a reference to the same `lock` object that the simulation provides to the Manager via its `getLock()` method (as explained [previously](Creating a simulation, part 3. A simple Simulation class)).
+
+Let's focus on the abstract class for our simulations:
+
+* First, it declares a `log` using a customized `it.unitn.disi.zanshin.simulation.Logger` class for the `zanshin-simulations` project. This allows us to see what is happening with our simulations separately from the normal output of the Simulation Console, as explained in the wiki page [[How to run Zanshin simulations]];
+
+* Then, the class declares constants that point to the model and meta-model files of our simulation. This is done by converting the package of this class from `it.unitn.disi.zanshin.simulation.cases.scheduler` to a path-like style `it/unitn/disi/zanshin/simulation/cases/scheduler/` and then appending the names of the model files (`scheduler.ecore` for the meta-model, `model.scheduler` for the model) to form the complete path expected by the `SimulationUtils.registerTargetSystem()` method. Therefore, our registration method will expect to find these model files at the same package as the abstract simulation, the simulations and other classes related to our system (in our case, the `it.unitn.disi.zanshin.simulation.cases.scheduler` package);
+
+* Thirdly, the abstract simulation class defines `protected` attributes for the `lock` object, the target system's ID and for a user session ID. The lock is also made available to other classes via an accessor method `getLock()` at the end of the class, as mandated by the `Simulation` interface;
+
+* Finally, it provides to its subclasses the method `registerTargetSystem()`, which basically prints to the log that the system is being registered and calls the `SimulationUtils.registerTargetSystem()` method specifying the `ZanshinRemote` instance that all simulations have, an instance of our system's simulated target system controller and the paths to our system's models. Notice that the simulated target system is constructed with a reference to the same `lock` object declared by the abstract simulation. [Later](Creating a simulation, part 6. Simulate adaptation), we will see why this is important.
+
+
+Now that the common registration procedure for all our (Meeting Scheduler) simulations has been implemented, it's time to finally add the registration procedure to our simulations. Here's what you have to do:
+
+1. Remember in [part 2](Creating a simulation, part 2. The model) you were told to memorize the location of this Eclipse instance's workspace where your system's model was created? Go to that location, find your model (`model.scheduler` in our case), and copy it to the same package as your simulations (`it.unitn.disi.zanshin.simulation.cases.scheduler` in our case);
+
+2. Change your concrete simulation classes to extend your abstract simulation class and to call its `registerTargetSystem()` method at their `doInit()` method (replace the `System.out.println()` we had there earlier at the beginning of the method). The result for `SchedulerAR1FailureSimulation` can be seen below. The implementation for `SchedulerAR4FailureSimulation` is obviously similar.
+
+```Java
+package it.unitn.disi.zanshin.simulation.cases.scheduler;
+
+import it.unitn.disi.zanshin.simulation.cases.SimulationPart;
+
+public class SchedulerAR1FailureSimulation extends AbstractSchedulerSimulation {
+	/** @see it.unitn.disi.zanshin.simulation.cases.AbstractSimulation#doInit() */
+	@Override
+	protected void doInit() throws Exception {
+		// Registers the Meeting Scheduler as target system in Zanshin.
+		registerTargetSystem();
+		
+		// Adds the first part of the simulation to the list.
+		parts.add(new SimulationPart() {
+			@Override
+			public boolean shouldWait() {
+				return false;
+			}
+			
+			@Override
+			public void run() throws Exception {
+				System.out.println("First part of the Scheduler/AR1 simulation running...");
+			}
+		});
+		
+		// Adds the first part of the simulation to the list.
+		parts.add(new SimulationPart() {
+			@Override
+			public boolean shouldWait() {
+				return false;
+			}
+			
+			@Override
+			public void run() throws Exception {
+				System.out.println("Second part of the Scheduler/AR1 simulation running...");
+			}
+		});
+	}
+}
+```
+
+Notice the `lock` property and the `getLock()` method we had [earlier](Creating a simulation, part 3. A simple Simulation class) are no longer there. The reason is very simple: they are now provided by the `AbstractSchedulerSimulation` class, which is the new superclass of this class.
 
 
 
-Next: [simulate the monitoring part](Creating a simulation, part 5. Simulate monitoring)
+Running the simulations again
+-----------------------------
+
+Run _Zanshin_ and then its Simulation Console again. Remember that it's important to do it in this order, otherwise the Simulation Manager won't be able to initialize the simulations, as they attempt to register their target system in the framework using its Remote API.
+
+```
+TODO: show example of Zanshin output of Meeting Scheduler registration here.
+```
+
+Next: [simulate the monitoring part](Creating a simulation, part 5. Simulate monitoring).
