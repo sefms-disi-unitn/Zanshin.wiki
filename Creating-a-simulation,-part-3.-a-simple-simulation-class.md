@@ -100,7 +100,7 @@ public class SchedulerAR1FailureSimulation extends AbstractSimulation {
 			}
 		});
 		
-		// Adds the first part of the simulation to the list.
+		// Adds the second part of the simulation to the list.
 		parts.add(new SimulationPart() {
 			@Override
 			public boolean shouldWait() {
