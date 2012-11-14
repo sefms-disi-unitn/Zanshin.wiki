@@ -163,10 +163,160 @@ Notice the `lock` property and the `getLock()` method we had [earlier](Creating 
 Running the simulations again
 -----------------------------
 
-Run _Zanshin_ and then its Simulation Console again. Remember that it's important to do it in this order, otherwise the Simulation Manager won't be able to initialize the simulations, as they attempt to register their target system in the framework using its Remote API.
+Run _Zanshin_ and then its Simulation Console again. Remember that it's important to do it in this order, otherwise the Simulation Manager won't be able to initialize the simulations, as they attempt to register their target system in the framework using its Remote API. Once you run the console, take a look at the log output of _Zanshin_ in Eclipse as, one after another, the target systems of the included simulations are registered in the framework. The output below details the registration of the Meeting Scheduler:
 
 ```
-TODO: show example of Zanshin output of Meeting Scheduler registration here.
+[zanshin.controller       ] DEBUG: Received remote request to register a target system...
+[zanshin.controller       ] DEBUG: Extracted target system id from the system requirements: scheduler
+[zanshin.core             ] DEBUG: Creating a Zanshin project in the workspace: scheduler
+[zanshin.core             ] INFO: Created Zanshin project scheduler in location: /Applications/eclipse-rcp-4.2/Eclipse.app/Contents/MacOS/workspace/scheduler
+[zanshin.core             ] DEBUG: Creating a new meta-model file in project scheduler with name: scheduler.ecore
+[zanshin.core             ] INFO: Created meta-model file in project scheduler in location: /Applications/eclipse-rcp-4.2/Eclipse.app/Contents/MacOS/workspace/scheduler/model/scheduler.ecore
+[zanshin.core             ] DEBUG: Creating a new model file in project scheduler with name: model.scheduler
+[zanshin.core             ] INFO: Created model file in project scheduler in location: /Applications/eclipse-rcp-4.2/Eclipse.app/Contents/MacOS/workspace/scheduler/model/model.scheduler
+[zanshin.core             ] DEBUG: Creating a generator model for scheduler.ecore with base package: it.unitn.disi.zanshin.model
+[zanshin.core             ] INFO: Generator model created in location: /Applications/eclipse-rcp-4.2/Eclipse.app/Contents/MacOS/workspace/scheduler/model/scheduler.genmodel
+[zanshin.core             ] INFO: Generator model should generate files in the following location: /Applications/eclipse-rcp-4.2/Eclipse.app/Contents/MacOS/workspace/scheduler/src
+[zanshin.controller       ] DEBUG: Target system model generator file created: file:/Applications/eclipse-rcp-4.2/Eclipse.app/Contents/MacOS/workspace/scheduler/model/scheduler.genmodel.
+[zanshin.core             ] DEBUG: Generating classes from generator model...
+[zanshin.core             ] INFO: Source files for model classes generated in the location specified in the generator model.
+[zanshin.controller       ] DEBUG: Target system model classes generated at project folder: /Applications/eclipse-rcp-4.2/Eclipse.app/Contents/MacOS/workspace/scheduler.
+[zanshin.core             ] DEBUG: Compiling classes that were generated in project scheduler...
+[zanshin.controller       ] DEBUG: Classes generated for target system scheduler were compiled successfully.
+[zanshin.core             ] DEBUG: Reading a (meta-)model file from location: file:/Applications/eclipse-rcp-4.2/Eclipse.app/Contents/MacOS/workspace/scheduler/model/scheduler.ecore
+[zanshin.core             ] INFO: Removed namespace http://disi.unitn.it/zanshin/1.0/scheduler from the package registry: org.eclipse.emf.ecore.impl.EPackageImpl@21a42b5e (name: scheduler) (nsURI: http://disi.unitn.it/zanshin/1.0/scheduler, nsPrefix: scheduler)
+[zanshin.controller       ] DEBUG: Loading the interfaces of the classes defined in the model: scheduler
+[zanshin.controller       ] DEBUG: Loading: SchedulerGoalModel
+[zanshin.controller       ] DEBUG: Loading: G_SchedMeet
+[zanshin.controller       ] DEBUG: Loading: T_CharactMeet
+[zanshin.controller       ] DEBUG: Loading: G_CollectTime
+[zanshin.controller       ] DEBUG: Loading: T_CallPartic
+[zanshin.controller       ] DEBUG: Loading: T_EmailPartic
+[zanshin.controller       ] DEBUG: Loading: G_CollectAuto
+[zanshin.controller       ] DEBUG: Loading: D_ParticUseCal
+[zanshin.controller       ] DEBUG: Loading: T_CollectCal
+[zanshin.controller       ] DEBUG: Loading: G_FindRoom
+[zanshin.controller       ] DEBUG: Loading: G_UseLocal
+[zanshin.controller       ] DEBUG: Loading: G_FindLocal
+[zanshin.controller       ] DEBUG: Loading: T_GetSuggest
+[zanshin.controller       ] DEBUG: Loading: T_ListAvail
+[zanshin.controller       ] DEBUG: Loading: D_LocalAvail
+[zanshin.controller       ] DEBUG: Loading: G_BookRoom
+[zanshin.controller       ] DEBUG: Loading: T_UseAvail
+[zanshin.controller       ] DEBUG: Loading: T_CancelLess
+[zanshin.controller       ] DEBUG: Loading: T_CallPartner
+[zanshin.controller       ] DEBUG: Loading: T_CallHotel
+[zanshin.controller       ] DEBUG: Loading: G_ChooseSched
+[zanshin.controller       ] DEBUG: Loading: T_SchedManual
+[zanshin.controller       ] DEBUG: Loading: T_SchedSystem
+[zanshin.controller       ] DEBUG: Loading: G_ManageMeet
+[zanshin.controller       ] DEBUG: Loading: T_CancelMeet
+[zanshin.controller       ] DEBUG: Loading: T_ConfirmOcc
+[zanshin.controller       ] DEBUG: Loading: S_LowCost
+[zanshin.controller       ] DEBUG: Loading: Q_CostLess100
+[zanshin.controller       ] DEBUG: Loading: S_GoodPartic
+[zanshin.controller       ] DEBUG: Loading: Q_Min90pctPart
+[zanshin.controller       ] DEBUG: Loading: S_FastSched
+[zanshin.controller       ] DEBUG: Loading: Q_Sched1Day
+[zanshin.controller       ] DEBUG: Loading: AR1
+[zanshin.controller       ] DEBUG: Loading: AR2
+[zanshin.controller       ] DEBUG: Loading: AR3
+[zanshin.controller       ] DEBUG: Loading: AR4
+[zanshin.controller       ] DEBUG: Loading: AR5
+[zanshin.controller       ] DEBUG: Loading: AR6
+[zanshin.controller       ] DEBUG: Loading: AR7
+[zanshin.controller       ] DEBUG: Loading: AR8
+[zanshin.controller       ] DEBUG: Loading: AR9
+[zanshin.controller       ] DEBUG: Loading: AR10
+[zanshin.controller       ] DEBUG: Loading: AR11
+[zanshin.controller       ] DEBUG: Loading: AR12
+[zanshin.controller       ] DEBUG: Loading: AR13
+[zanshin.controller       ] DEBUG: Loading: AR14
+[zanshin.controller       ] DEBUG: Loading: CV_FhM
+[zanshin.controller       ] DEBUG: Loading: CV_RfM
+[zanshin.controller       ] DEBUG: Loading: CV_MCA
+[zanshin.controller       ] DEBUG: Loading: CV_RF
+[zanshin.controller       ] DEBUG: Loading: CV_VPA
+[zanshin.controller       ] DEBUG: Loading: VP1
+[zanshin.controller       ] DEBUG: Loading: VP2
+[zanshin.controller       ] DEBUG: Loading: VP3
+[zanshin.controller       ] DEBUG: Loading: VP4
+[zanshin.controller       ] DEBUG: Loading: VP5
+[zanshin.controller       ] DEBUG: Loading the interfaces of utility classes (factory, package, etc.) created for the model: scheduler
+[zanshin.controller       ] DEBUG: Loading the implementations of the classes defined in the model: scheduler
+[zanshin.controller       ] DEBUG: Loading: SchedulerGoalModel
+[zanshin.controller       ] DEBUG: Loading: G_SchedMeet
+[zanshin.controller       ] DEBUG: Loading: T_CharactMeet
+[zanshin.controller       ] DEBUG: Loading: G_CollectTime
+[zanshin.controller       ] DEBUG: Loading: T_CallPartic
+[zanshin.controller       ] DEBUG: Loading: T_EmailPartic
+[zanshin.controller       ] DEBUG: Loading: G_CollectAuto
+[zanshin.controller       ] DEBUG: Loading: D_ParticUseCal
+[zanshin.controller       ] DEBUG: Loading: T_CollectCal
+[zanshin.controller       ] DEBUG: Loading: G_FindRoom
+[zanshin.controller       ] DEBUG: Loading: G_UseLocal
+[zanshin.controller       ] DEBUG: Loading: G_FindLocal
+[zanshin.controller       ] DEBUG: Loading: T_GetSuggest
+[zanshin.controller       ] DEBUG: Loading: T_ListAvail
+[zanshin.controller       ] DEBUG: Loading: D_LocalAvail
+[zanshin.controller       ] DEBUG: Loading: G_BookRoom
+[zanshin.controller       ] DEBUG: Loading: T_UseAvail
+[zanshin.controller       ] DEBUG: Loading: T_CancelLess
+[zanshin.controller       ] DEBUG: Loading: T_CallPartner
+[zanshin.controller       ] DEBUG: Loading: T_CallHotel
+[zanshin.controller       ] DEBUG: Loading: G_ChooseSched
+[zanshin.controller       ] DEBUG: Loading: T_SchedManual
+[zanshin.controller       ] DEBUG: Loading: T_SchedSystem
+[zanshin.controller       ] DEBUG: Loading: G_ManageMeet
+[zanshin.controller       ] DEBUG: Loading: T_CancelMeet
+[zanshin.controller       ] DEBUG: Loading: T_ConfirmOcc
+[zanshin.controller       ] DEBUG: Loading: S_LowCost
+[zanshin.controller       ] DEBUG: Loading: Q_CostLess100
+[zanshin.controller       ] DEBUG: Loading: S_GoodPartic
+[zanshin.controller       ] DEBUG: Loading: Q_Min90pctPart
+[zanshin.controller       ] DEBUG: Loading: S_FastSched
+[zanshin.controller       ] DEBUG: Loading: Q_Sched1Day
+[zanshin.controller       ] DEBUG: Loading: AR1
+[zanshin.controller       ] DEBUG: Loading: AR2
+[zanshin.controller       ] DEBUG: Loading: AR3
+[zanshin.controller       ] DEBUG: Loading: AR4
+[zanshin.controller       ] DEBUG: Loading: AR5
+[zanshin.controller       ] DEBUG: Loading: AR6
+[zanshin.controller       ] DEBUG: Loading: AR7
+[zanshin.controller       ] DEBUG: Loading: AR8
+[zanshin.controller       ] DEBUG: Loading: AR9
+[zanshin.controller       ] DEBUG: Loading: AR10
+[zanshin.controller       ] DEBUG: Loading: AR11
+[zanshin.controller       ] DEBUG: Loading: AR12
+[zanshin.controller       ] DEBUG: Loading: AR13
+[zanshin.controller       ] DEBUG: Loading: AR14
+[zanshin.controller       ] DEBUG: Loading: CV_FhM
+[zanshin.controller       ] DEBUG: Loading: CV_RfM
+[zanshin.controller       ] DEBUG: Loading: CV_MCA
+[zanshin.controller       ] DEBUG: Loading: CV_RF
+[zanshin.controller       ] DEBUG: Loading: CV_VPA
+[zanshin.controller       ] DEBUG: Loading: VP1
+[zanshin.controller       ] DEBUG: Loading: VP2
+[zanshin.controller       ] DEBUG: Loading: VP3
+[zanshin.controller       ] DEBUG: Loading: VP4
+[zanshin.controller       ] DEBUG: Loading: VP5
+[zanshin.controller       ] DEBUG: Loading the implementations of utility classes (factory, package, etc.) created for the model: scheduler
+[zanshin.controller       ] INFO: Successfully registered a new target system: scheduler
+[zanshin.controller       ] DEBUG: Received remote request to register a target system...
+[zanshin.controller       ] DEBUG: Extracted target system id from the system requirements: scheduler
 ```
+
+For the sake of curiosity (you don't really need to know this to finish the tutorial), here's what _Zanshin_ does upon system registration (as can be seen in the above log):
+
+1. Extracts the name of the `EPackage` of the target system meta-model to use it as ID and creates an Eclipse project in its internal workspace with that same name;
+
+2. Stores both the model and the meta-model as files in this project, creating also a generator model (`.genmodel`) file based on the system's meta-model;
+
+3. Generates Java source files for the classes declared in the meta-model and compiles them (source and bytecode files are stored in the project as well);
+
+4. Loads all the generated classes in memory and replaces the `EPackage` that was loaded before from the system's meta-model for model generation purposes with the actual class that extends `EPackage` (in our case, `SchedulerPackage`) in EMF's global registry. This is done so the generated and compiled EMF classes be loaded by _Zanshin's_ repository service when needed;
+
+5. Creates internal structures to hold the information on the target system that was just registered and all user sessions that may be created afterwards.
+
 
 Next: [simulate the monitoring part](Creating a simulation, part 5. Simulate monitoring).
