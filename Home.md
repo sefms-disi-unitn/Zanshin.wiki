@@ -1,5 +1,11 @@
 Welcome to the Zanshin wiki! 
 
+### Get to know _Zanshin_:
+
+* [[Overview of the framework]]
+* [[Limitations of the current version]]
+
+
 ### Try _Zanshin_:
 
 If you just want to see _Zanshin_ at work, you can use the simulations that are already included in its source code. Read the following pages for instructions on how to obtain the code and execute the simulations.
