@@ -12,7 +12,7 @@ Moreover, its current version --- **v0.92** --- has many limitations, providing 
 
 * [Issue #12](https://github.com/sefms-disi-unitn/Zanshin/issues/12): enumerated parameters (which include variation points) are not currently supported by the reconfiguration algorithm. If you include a VP or an enumerated control variable in your model, the reconfiguration strategy will be deemed not-applicable by _Qualia_;
 
-& [Issue #14](https://github.com/sefms-disi-unitn/Zanshin/issues/14): some components of the framework do not yet make the distinction between instance-level and class-level and don't yet manage different user sessions, which in some scenarios could cause undesired results from the framework.
+* [Issue #14](https://github.com/sefms-disi-unitn/Zanshin/issues/14): some components of the framework do not yet make the distinction between instance-level and class-level and don't yet manage different user sessions, which in some scenarios could cause undesired results from the framework.
 
 
 If you find any other problems with the framework, don't hesitate to [create an issue](https://github.com/sefms-disi-unitn/Zanshin/issues/new) and if you are interested in helping out in _Zanshin_ development, [let me know](mailto:vitorsouza@gmail.com)! As you can see, there's a lot to be done!
