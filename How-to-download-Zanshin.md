@@ -10,12 +10,14 @@ Installing the Tools
 
 As previously mentioned, you will need the *Eclipse IDE* to run _Zanshin_. Visit the Eclipse project's [download page](http://www.eclipse.org/downloads/) and download *Eclipse for RCP and RAP Developers*. Once the download finishes, unpack the file you just downloaded somewhere in your file system and open the `eclipse` (`Eclipse` on the Mac OS) executable.
 
-Once running, install *EMF - Eclipse Modeling Framework SDK* from the Juno repository. To do that, follow these steps:
+Once running, install **EMF - Eclipse Modeling Framework SDK** from the Juno repository. To do that, follow these steps:
 
 1. Click on the menu _Help -> Install New Software_;
 2. Select _Juno - http://download.eclipse.org/releases/juno_ from the _Work with:_ field and wait for the list below to load;
 3. Expand the _Modeling_ category and select the item _EMF - Eclipse Modeling Framework SDK_;
 4. Click _Next >_ and follow the Wizard until EMF is installed, restarting Eclipse at the end.
+
+Once EMF is installed, the final pieces of software required are the **AspectJ Development Tools**, which are necessary to run the `zanshin-managed-atm` example (so you can skip if you are not interested in that project). To install this plug-in, visit the [AJDT website](http://eclipse.org/ajdt/downloads/) to obtain the Update Site URL and perform a procedure similar to the one above used to install EMF, but using the AJDT Update Site URL instead of the Juno repository. At the [AJDT website](http://eclipse.org/ajdt/downloads/), make sure you use the **Eclipse 3.8 and 4.2 Update Site URL** that is under the **AJDT 2.2 release builds for Eclipse 4.2 and 3.7** section of the page.
 
 Once EMF is installed, you should also update your Eclipse installation to make sure everything is compatible with the versions used in _Zanshin_: click on the menu _Help -> Check for Updates_ and follow the wizard to install whatever is proposed by the IDE.
 
