@@ -12,6 +12,7 @@ If you just want to see _Zanshin_ at work, you can use the simulations that are 
 
 * [[How to download Zanshin]]
 * [[How to run Zanshin simulations]]
+* [[How to run the ATM application managed by Zanshin]]
 
 
 ### Use _Zanshin_:
