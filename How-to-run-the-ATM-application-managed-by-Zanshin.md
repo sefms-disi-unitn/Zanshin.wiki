@@ -26,7 +26,8 @@ in **g2** `Operator Start ATM`, **g4** `Serve Customer` and **g25** `Operator Sh
 As mentioned in the previous sections, the farmework exploits two main inputs, the ATM simulation [meta-model](Creating a simulation, part 1. The meta model file) and the ATM Simulation [model](Creating a simulation, part 2. The model).
 
 In the meta-model requirements part an XML Ecore file shows the elements of the model and the base class that each element extends. 
-```
+
+```XML
 <?xml version="1.0" encoding="UTF-8"?>
 <ecore:EPackage xmi:version="2.0"
     xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -138,115 +139,132 @@ In the meta-model requirements part an XML Ecore file shows the elements of the 
 ```
 
 The XML model file instead describes the ATM Simulation goal graph, describing the refinement of each goal, contribution links to the sofgoals, quality constraints associated to each sofgoal and also domain assumptions related to some goal/task. But also provides important information on the adaptation process by describing the requirements that the AwReqs refer to, along with the ```AdaptationStrategy```, ```ResolutionCondition```, ```ApplicabilityCondition```, but also ```parameters``` and their default values and the differential ```relations```.
-```
+
+```XML
 <?xml version="1.0" encoding="UTF-8"?>
-<ecore:EPackage xmi:version="2.0"
-    xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="atm"
-    nsURI="http://disi.unitn.it/zanshin/1.0/atm" nsPrefix="atm">
-  <eClassifiers xsi:type="ecore:EClass" name="AtmGoalModel" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//GoalModel"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GProvideATM" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GOperStartATM" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GDetectCashAm" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GServeCust" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GAuthentCust" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GGetCardInfo" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GAuthentWPin" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GGetCardNumber" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GGetPin" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GCustEntCardN" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GConductSess" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GConductTrans" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GOperShutAtm" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GPrintRec" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GPerfTrans" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GWithdraw" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GDeposit" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GTransfer" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GInquiry" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GGetCustWithdSpecs" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GProcWithdaw" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GDispCash" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GGetCustDepSpecs" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GProcDep" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="GGetCustTransSpecs" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Goal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TTurnOnATM" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TSetUpConnect" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TMakeATMAvail" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TUseCashSens" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TUseOperEntry" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TCheckValidCard" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TValidatePin" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TCustInsCard" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TEnterPinFromK" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TEnterPinFrom2K" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TEnterCNUmFromK" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TEnterCNUmFrom2K" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TMakeATMUnavail" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TCloseConnect" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TTurnOffATM" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TSelectTrans" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TEjectCard" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TPrintReceipt" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TDisplay" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TGetWithdrAcc" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TGetWithdrAmm" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TCheckAtmFunds" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TPerfWithdTrans" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TSuccDispCAsh" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TPrintCompTok" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TGetDepAcc" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TGetDepAmm" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TCheckAccExist" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TAcceptEnv" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TPerfDepTrans" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TGetFromAcc" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TGetToAcc" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TGetTransAmm" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TPerfTransTrans" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TGetInqAcc" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="TPerfInqTrans" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Task"/>
-  <eClassifiers xsi:type="ecore:EClass" name="DConnBankNet" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//DomainAssumption"/>
-  <eClassifiers xsi:type="ecore:EClass" name="DCashDispens" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//DomainAssumption"/>
-  <eClassifiers xsi:type="ecore:EClass" name="QCustPerfTrans3min" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//QualityConstraint"/>
-  <eClassifiers xsi:type="ecore:EClass" name="QCustPerfTrans6min" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//QualityConstraint"/>
-  <eClassifiers xsi:type="ecore:EClass" name="QNumReqPrint" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//QualityConstraint"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SSecurity" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Softgoal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SReduceOperWork" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Softgoal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SReduceCustWork" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Softgoal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SEfficiency" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Softgoal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SUsability" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Softgoal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="SMainPhysRec" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Softgoal"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AwReqCustWork" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//AwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR1" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR2" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR3" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR4" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR5" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR6" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR7" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR8" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR9" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR10" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR11" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR12" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR13" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR14" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR15" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR16" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR17" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AR18" eSuperTypes="http://disi.unitn.it/zanshin/1.0/eca#//EcaAwReq"/>
-  <eClassifiers xsi:type="ecore:EClass" name="VP1" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-  <eClassifiers xsi:type="ecore:EClass" name="VP2" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-  <eClassifiers xsi:type="ecore:EClass" name="VP3" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-  <eClassifiers xsi:type="ecore:EClass" name="VP4" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-  <eClassifiers xsi:type="ecore:EClass" name="VP5" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-  <eClassifiers xsi:type="ecore:EClass" name="AAM" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-  <eClassifiers xsi:type="ecore:EClass" name="NNIR" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-  <eClassifiers xsi:type="ecore:EClass" name="NOA" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-  <eClassifiers xsi:type="ecore:EClass" name="VDL" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-  <eClassifiers xsi:type="ecore:EClass" name="CF" eSuperTypes="http://disi.unitn.it/zanshin/1.0/gore#//Parameter"/>
-</ecore:EPackage>
+<atm:AtmGoalModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:atm="http://disi.unitn.it/zanshin/1.0/atm" xmlns:it.unitn.disi.zanshin.model="http://disi.unitn.it/zanshin/1.0/eca">
+  <rootGoal xsi:type="atm:GProvideATM">
+    <children xsi:type="atm:GOperStartATM">
+      <children xsi:type="atm:GDetectCashAm">
+        <children xsi:type="atm:TUseCashSens" refinementType="or"/>
+        <children xsi:type="atm:TUseOperEntry" refinementType="or"/>
+      </children>
+      <children xsi:type="atm:DConnBankNet"/>
+      <children xsi:type="atm:TTurnOnATM"/>
+      <children xsi:type="atm:TSetUpConnect"/>
+      <children xsi:type="atm:TMakeATMAvail"/>
+    </children>
+    <children xsi:type="atm:GServeCust">
+      <children xsi:type="atm:GAuthentCust">
+        <children xsi:type="atm:GGetCardInfo">
+          <children xsi:type="atm:GGetCardNumber">
+            <children xsi:type="atm:GCustEntCardN" refinementType="or">
+              <children xsi:type="atm:TEnterCNUmFromK" refinementType="or"/>
+              <children xsi:type="atm:TEnterCNUmFrom2K" refinementType="or"/>
+            </children>
+            <children xsi:type="atm:TCustInsCard" refinementType="or"/>
+          </children>
+          <children xsi:type="atm:TCheckValidCard"/>
+        </children>
+        <children xsi:type="atm:GAuthentWPin">
+          <children xsi:type="atm:GGetPin">
+            <children xsi:type="atm:TEnterPinFromK" refinementType="or"/>
+            <children xsi:type="atm:TEnterPinFrom2K" refinementType="or"/>
+          </children>
+          <children xsi:type="atm:TValidatePin"/>
+        </children>
+      </children>
+      <children xsi:type="atm:GConductSess">
+        <children xsi:type="atm:GConductTrans">
+          <children xsi:type="atm:GPerfTrans">
+            <children xsi:type="atm:GWithdraw">
+              <children xsi:type="atm:DCashDispens"/>
+              <children xsi:type="atm:GGetCustWithdSpecs">
+                <children xsi:type="atm:TGetWithdrAcc"/>
+                <children xsi:type="atm:TGetWithdrAmm"/>
+              </children>
+              <children xsi:type="atm:GProcWithdaw">
+                <children xsi:type="atm:TCheckAtmFunds"/>
+                <children xsi:type="atm:TPerfWithdTrans"/>
+              </children>
+              <children xsi:type="atm:GDispCash">
+                <children xsi:type="atm:TSuccDispCAsh"/>
+                <children xsi:type="atm:TPrintCompTok"/>
+              </children>
+            </children>
+            <children xsi:type="atm:GDeposit">
+              <children xsi:type="atm:GGetCustDepSpecs">
+                <children xsi:type="atm:TGetDepAcc"/>
+                <children xsi:type="atm:TGetDepAmm"/>
+              </children>
+              <children xsi:type="atm:GProcDep">
+                <children xsi:type="atm:TCheckAccExist"/>
+                <children xsi:type="atm:TAcceptEnv"/>
+                <children xsi:type="atm:TPerfDepTrans"/>
+              </children>
+            </children>
+            <children xsi:type="atm:GTransfer">
+              <children xsi:type="atm:GGetCustTransSpecs">
+                <children xsi:type="atm:TGetFromAcc"/>
+                <children xsi:type="atm:TGetToAcc"/>
+                <children xsi:type="atm:TGetTransAmm"/>
+              </children>
+              <children xsi:type="atm:TPerfTransTrans"/>
+            </children>
+            <children xsi:type="atm:GInquiry">
+              <children xsi:type="atm:TGetInqAcc"/>
+              <children xsi:type="atm:TPerfInqTrans"/>
+            </children>
+          </children>
+          <children xsi:type="atm:GPrintRec">
+            <children xsi:type="atm:TPrintReceipt"/>
+            <children xsi:type="atm:TDisplay"/>
+          </children>
+          <children xsi:type="atm:TSelectTrans"/>
+        </children>
+        <children xsi:type="atm:TEjectCard"/>
+      </children>
+    </children>
+    <children xsi:type="atm:GOperShutAtm">
+      <children xsi:type="atm:TMakeATMAvail"/>
+      <children xsi:type="atm:TCloseConnect"/>
+      <children xsi:type="atm:TTurnOffATM"/>
+    </children>
+    <children xsi:type="atm:SSecurity"/>
+    <children xsi:type="atm:SReduceOperWork"/>
+    <children xsi:type="atm:SReduceCustWork" constraints="//@rootGoal/@children.9 //@rootGoal/@children.10"/>
+    <children xsi:type="atm:SEfficiency"/>
+    <children xsi:type="atm:SUsability"/>
+    <children xsi:type="atm:SMainPhysRec" constraints="//@rootGoal/@children.11"/>
+    <children xsi:type="atm:QCustPerfTrans3min" softgoal="//@rootGoal/@children.5"/>
+    <children xsi:type="atm:QCustPerfTrans6min" softgoal="//@rootGoal/@children.5"/>
+    <children xsi:type="atm:QNumReqPrint" softgoal="//@rootGoal/@children.8"/>
+    <children xsi:type="atm:AR2" target="//@rootGoal/@children.0/@children.0">
+      <condition xsi:type="it.unitn.disi.zanshin.model:ReconfigurationResolutionCondition"/>
+      <strategies xsi:type="it.unitn.disi.zanshin.model:ReconfigurationStrategy" algorithmId="qualia">
+        <condition xsi:type="it.unitn.disi.zanshin.model:ReconfigurationApplicabilityCondition"/>
+      </strategies>
+    </children>
+    <children xsi:type="atm:AR1" target="//@rootGoal/@children.0/@children.3">
+      <condition xsi:type="it.unitn.disi.zanshin.model:SimpleResolutionCondition"/>
+      <strategies xsi:type="it.unitn.disi.zanshin.model:RetryStrategy" time="5000">
+        <condition xsi:type="it.unitn.disi.zanshin.model:MaxExecutionsPerSessionApplicabilityCondition" maxExecutions="2"/>
+      </strategies>
+    </children>
+    <children xsi:type="atm:AR3" target="//@rootGoal/@children.1/@children.1/@children.0/@children.1/@children.0">
+      <condition xsi:type="it.unitn.disi.zanshin.model:SimpleResolutionCondition"/>
+      <strategies xsi:type="it.unitn.disi.zanshin.model:AbortStrategy">
+        <condition xsi:type="it.unitn.disi.zanshin.model:MaxExecutionsPerSessionApplicabilityCondition" maxExecutions="1"/>
+      </strategies>
+    </children>
+    <children xsi:type="atm:AR4" target="//@rootGoal/@children.0/@children.1"/>
+    <children xsi:type="atm:AR5"/>
+  </rootGoal>
+  <configuration>
+    <parameters xsi:type="atm:NOA" type="ncv" unit="1" value="1" metric="integer"/>
+  </configuration>
+  <relations indicator="//@rootGoal/@children.12" parameter="//@configuration/@parameters.0" lowerBound="0" upperBound="5"/>
+</atm:AtmGoalModel>
 ```
 
 The ATM Simulation needs to be executed after running the _Zanshin_ framework. Before the ATM Simulation run, the `meta-model` and the `model` will be loaded along with the corrisponding class interfaces and class implementations. 
@@ -488,16 +506,19 @@ Scenario 01: Printer Malfunction
 --------------------------------
 
 Actually, in the ATM simulation used for this experiment, the classes ```ReceiptPrinter.java``` and ```SimReceiptPrinter.java``` simulate what would manage physical devices in a real ATM. The ATM Simulation simulates another physical device, `Customer Console`, that manages message exchange with the customer.
-[Initial view of the ATM simulation](/Zanshin.wiki/images/ATM-simulation-initial-view.png)
 
-One of the AwReqs identified in the ATM model (**AR3**) refers to the task `a31` **print**. As we can see from the model, once a transaction will be performed, the customer will be asked if he/she desires the printed receipt of such a transaction. 
-After executing any transaction the ATM will produce a receipt for the completed transaction. In this case, it will be displayed at the simulated **ReceiptPrinter** panel, including all the informations of such transaction(such as `Bank name`, `Account`, `Amount`, and so on).[Printed receipt](/Zanshin.wiki/images/Receipt-example.png)
+![Initial view of the ATM simulation.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/ATM-simulation-initial-view.png)
+
+One of the AwReqs identified in the ATM model ( **AR3** ) refers to the task `a31` **print**. As we can see from the model, once a transaction will be performed, the customer will be asked if he/she desires the printed receipt of such a transaction. 
+After executing any transaction the ATM will produce a receipt for the completed transaction. In this case, it will be displayed at the simulated **ReceiptPrinter** panel, including all the informations of such transaction(such as `Bank name`, `Account`, `Amount`, and so on).
+
+![Printed receipt.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/Receipt-example.png)
 
 In this scenario, when the ATM is not able to produce a receipt (simulation of printer malfunction) the controller will detect the AR3 (`TPrintReceipt should never fail`) and trigger some adaptation action. As it was declared in the ATM Simulation XML model file, the strategy choosed is a Retry Strategy, with a waiting time set to 5 seconds and the maximal execution per session is set to 2. After the second retry failure, we are accepting the failure, comunication to the customer that the printer malfunction is definitive and no receipt can be printed.
 
 In order to simulate a failure in the ATM Simulation, a new checkbox is added below the customer keyboard. If it is the case that the checkbox is selected, it will represent a defective ATM indicating an ATM printer malfunction.
 
-```
+```java
 		// <Zanshin Modification>
 		// Adding a checkbox that simulates a defective ATM.
 		final JCheckBox defectiveCheckBox = new JCheckBox("Defective ATM");
@@ -510,54 +531,38 @@ In order to simulate a failure in the ATM Simulation, a new checkbox is added be
 				controller.setDefectiveATM(defectiveCheckBox.isSelected());
 			}
 		})
+```
 
-```
 The class ```SimulatedATMDefect``` **extends** the ```RuntimeException``` class. By using this custom exception class we will capture the fictitious failure of the task `Print`.
-```
+
+```java
 package zanshin;
 
-/**
- * 
- * @author Vitor E. Silva Souza (vitorsouza@gmail.com)
- * @version 1.0
- */
 public class SimulatedATMDefect extends RuntimeException {}
 ```
 
 Once the ATM is set in a defective ATM, the `TargetSystemController` will throw a SimulatedATMDefect exception.
-```
+
+```java
 	public void simulateErrorIfDefective() {
 		if (defectiveATM) throw new SimulatedATMDefect();
 	}
 ```
 
 In order to avoid excessive changes of the original code of the ATM Simulation, we are using aspects for code instrumenting.
-In the ```Print.aj``` aspect we are defining a pointcut ```printReceipt()``` in order to capture every execution of the `printing receipt` method execution of the class ```ReceiptPrinter```. After that different advices are declared in order for the controller (represented by an instance of the ```TargetSystemController```) to log the **Start**, **Failure** and if no failure occurs, the **Success** of the requirement. The constructs used for loogging the different states of the requirement are: ```before()``` - in the case of the `Start` log, ```after throwing()``` - in the case of a `Failure` log and ```after returning()``` for the `Success` log.
+In the ```Print.aj``` aspect we are defining a pointcut ```printReceipt()``` in order to capture every execution of the `printing receipt` method execution of the class `ReceiptPrinter`. After that different advices are declared in order for the controller (represented by an instance of the ```TargetSystemController```) to log the **Start**, **Failure** and if no failure occurs, the **Success** of the requirement. The constructs used for loogging the different states of the requirement are: ```before()``` - in the case of the `Start` log, ```after throwing()``` - in the case of a `Failure` log and ```after returning()``` for the `Success` log.
 
-```
+```java
 import zanshin.AtmRequirement;
 import zanshin.TargetSystemController;
 import zanshin.ZanshinUtil;
 import atm.physical.ReceiptPrinter;
 import banking.Receipt;
 
-/**
- * TODO: document this type.
- * 
- * @author Vitor E. Silva Souza (vitorsouza@gmail.com)
- * @version 1.0
- */
 public aspect Print {
-	
-	/**
-	 * TODO: document this method.
-	 */
 	pointcut printReceipt(): 
 			execution (void ReceiptPrinter.printReceipt(Receipt));
 
-	/**
-	 * TODO: document this method.
-	 */
 	before(): printReceipt() {
 		ZanshinUtil.logAspect(getClass(), "before", thisJoinPoint);
 
@@ -566,9 +571,6 @@ public aspect Print {
 		controller.logRequirementStart(AtmRequirement.T_PRINT_RECEIPT);
 	}
 	
-	/**
-	 * TODO: document this method.
-	 */
 	after() throwing(): printReceipt() {
 		ZanshinUtil.logAspect(getClass(), "after throwing", thisJoinPoint);
 
@@ -577,9 +579,6 @@ public aspect Print {
 		controller.logRequirementFailure(AtmRequirement.T_PRINT_RECEIPT);
 	}
 	
-	/**
-	 * TODO: document this method.
-	 */
 	after() returning(): printReceipt() {
 		ZanshinUtil.logAspect(getClass(), "after returning", thisJoinPoint);
 
@@ -592,80 +591,81 @@ public aspect Print {
 
 So, when a customer perform a transaction, the ATM will be in a **PRINTING_RECEIPT_STATE** in order to inform the Receipt Printer that a transaction-receipt should be printed. In this portion of the code we performed some changes, by adding a 
 try/catch block in which the simulated defect will be ignored and wait for the fix.
-```
-...
+
+```java
+/* ... */
+
 case PRINTING_RECEIPT_STATE:
 
 	// <Zanshin Modification>
 	// Added the try-catch block around the printReceipt() call to ignore simulated defects and wait for the fix.
+	try {
+		atm.getReceiptPrinter().printReceipt(receipt);
+		state = ASKING_DO_ANOTHER_STATE;
+	}
+	catch (SimulatedATMDefect e) {
+		Logger.defaultLogger.info("Ignoring (swallowing) a simulated ATM defect exception...");
+		TargetSystemController controller = TargetSystemController.getInstance();
 		try {
-			atm.getReceiptPrinter().printReceipt(receipt);
-			state = ASKING_DO_ANOTHER_STATE;
+			synchronized (controller) {
+				controller.wait();
+			}
 		}
-		catch (SimulatedATMDefect e) {
-			Logger.defaultLogger.info("Ignoring (swallowing) a simulated ATM defect exception...");
-			TargetSystemController controller = TargetSystemController.getInstance();
-			try {
-				synchronized (controller) {
-					controller.wait();
-				}
+	catch (InterruptedException ie) {
+		Logger.defaultLogger.info("Thread interrupted while waiting for Zanshin: {0}", ie.getMessage());
+			ie.printStackTrace();
 			}
-		catch (InterruptedException ie) {
-			Logger.defaultLogger.info("Thread interrupted while waiting for Zanshin: {0}", ie.getMessage());
-				ie.printStackTrace();
-				}
-				if (controller.isInAbortState()) {
-					state = ASKING_DO_ANOTHER_STATE;
-					controller.setInAbortState(false);
-				}
+			if (controller.isInAbortState()) {
+				state = ASKING_DO_ANOTHER_STATE;
+				controller.setInAbortState(false);
 			}
+		}
+		break;
 
-			break;
-...
+/* ... */
 ```
 
 In this state the `simulated defect` has been already captured by the controller and the next important step is the adaptation action for fixing the failure. 
+
 Firstly, all the requirements that are considered need to be declared. In the class ```Atmrequirement``` the requirement `TPrintReceipt` will be declared and also the awareness requirement **AR3** which it refers to also. These object will be transformed in string, by using a ```toString()``` method. Further on we will declare the getter for requirement name and a match ```boolean matches(String reqName) ```  method in order to identify the requirement to which the adaptation action refers.
-```
+
+```java
 package zanshin;
 
-/**
- * TODO: document this type.
- * 
- * @author Vitor E. Silva Souza (vitorsouza@gmail.com)
- * @version 1.0
- */
 public enum AtmRequirement {
-...
+	/* ... */
+
 	T_PRINT_RECEIPT("TPrintReceipt"),
-...
+
+	/* ... */
+	
 	AR3("AR3"),
 
-...
+	/* ... */
+	
 	public String getName() {
 		return name;
 	}
-...
+	
+	/* ... */
+	
 	public boolean matches(String reqName) {
 		return name.toLowerCase().equals(reqName.toLowerCase());
 	}
-...
+	
+	/* ... */
+	
 	@Override
 	public String toString() {
 		return name;
 	}
 }
 
-All the possible EvoReq command that the framework will use to perform an adaptation are listed in the ```AdaptationInstruction``` class[SEAMS 2012](http://dx.doi.org/10.1109/SEAMS.2012.6224402).
-```
+All the possible EvoReq command that the framework will use to perform an adaptation are listed in the ```AdaptationInstruction``` class [SEAMS 2012](http://dx.doi.org/10.1109/SEAMS.2012.6224402).
+
+```java
 package zanshin;
 
-/**
- * TODO: document this type.
- *
- * @author Vitor E. Silva Souza (vitorsouza@gmail.com)
- * @version 1.0
- */
 public enum AdaptationInstruction {
 	ABORT,
 	APPLY_CONFIG,
@@ -683,31 +683,38 @@ public enum AdaptationInstruction {
 	WAIT_FOR_FIX;
 }
 ```
+
 In this case, the adaptation instruction considered for the **Retry** Strategy is **INITIATE** and **ABORT** instruction. 
 In the ```AdaptationThrad``` class, the instrutions used in this scenario are implemented. in the INITIATE case, after retreiving the name of the requirement, a matching is perfomed in order to check if the AwReq failed is the ```T_PRINT_RECEIPT```. In the WAIT case the ```displayWaitDialog(waitTime)``` will be executed and in the ABORT case, ```failgracefully()``` to notify the Awreq failure.
-```
-private void processAdaptationAction(AdaptationAction action) {
-		log.info("Adaptation Thread processing action: {0}", action);
 
-		switch (action.getInstruction()) {
-		case INITIATE:
-			String reqName = action.getParams()[1].toString();
-			if (AtmRequirement.T_PRINT_RECEIPT.matches(reqName))
-				retryPrintReceipt();
-			break;
-...
-...
-case WAIT:
+```java
+private void processAdaptationAction(AdaptationAction action) {
+	log.info("Adaptation Thread processing action: {0}", action);
+
+	switch (action.getInstruction()) {
+	case INITIATE:
+		String reqName = action.getParams()[1].toString();
+		if (AtmRequirement.T_PRINT_RECEIPT.matches(reqName))
+			retryPrintReceipt();
+		break;
+	
+	/* ... */
+
+	case WAIT:
 		long waitTime = Long.parseLong(action.getParams()[1].toString());
 		displayWaitDialog(waitTime);
 		break;
 									
-case ABORT:
+	case ABORT:
 		failGracefully();
 		break;
+	}
+}
 ``` 
+
 When the checkbox **Defective ATM** is selected, so the printing malfunction is simulated, the controller will capture the failure. Than a ```WaitPanel``` will show up to the customer,
-```
+
+```java
 package zanshin;
 
 import java.awt.Font;
@@ -715,12 +722,6 @@ import java.awt.GridLayout;
 import java.awt.Label;
 import java.awt.Panel;
 
-/**
- * TODO: document this type.
- *
- * @author Vitor E. Silva Souza (vitorsouza@gmail.com)
- * @version 1.0
- */
 class WaitPanel extends Panel {
 	WaitPanel(long waitTime) {
 		setLayout(new GridLayout(0, 1, 0, 0));
@@ -736,10 +737,15 @@ class WaitPanel extends Panel {
 	}
 }
 ```
-informing about the malfuntion and to please retry again. Also the second time he/she will get the same ```WaitPanel```, because of the maximal execution per session set up to 2.[waitPanel](/Zanshin.wiki/images/WaitPanel.png). 
+
+informing about the malfuntion and to please retry again. Also the second time he/she will get the same ```WaitPanel```, because of the maximal execution per session set up to 2.
+
+![Wait panel.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/WaitPanel.png)
+
 After each failure the customer will be asked to proceed, by a **Ready to proceed** message displayed in the console.
 If retrying for the second time and the Defective ATM is checked, the customer will be notified with a ``AbortPanel```,
-```
+
+```java
 package zanshin;
 
 import java.awt.Font;
@@ -747,12 +753,6 @@ import java.awt.GridLayout;
 import java.awt.Label;
 import java.awt.Panel;
 
-/**
- * TODO: document this type.
- *
- * @author Vitor E. Silva Souza (vitorsouza@gmail.com)
- * @version 1.0
- */
 class AbortPanel extends Panel {
 	AbortPanel(long waitTime) {
 		setLayout(new GridLayout(0, 1, 0, 0));
@@ -766,7 +766,11 @@ class AbortPanel extends Panel {
 	}
 }
 ```
-notifying that the malfunction hasn´t been fixed and the awareness requirement AR3 will fail[AbortPanel](/Zanshin.wiki/images/AbortPanel.png). 
+
+notifying that the malfunction hasn´t been fixed and the awareness requirement AR3 will fail
+
+![Abort panel.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/AbortPanel.png)
+
 But, if after retrying for the second time, we uncheck the Defective ATM box, it will simulate an error fixing of the system and the transaction receipt will be displayed, meaning that the awareness requirement succeded.
 
 
