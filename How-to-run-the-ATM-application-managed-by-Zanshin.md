@@ -27,7 +27,7 @@ As mentioned in the previous sections, the farmework exploits two main inputs, t
 
 In the meta-model requirements part an XML Ecore file shows the elements of the model and the base class that each element extends. 
 
-```XML
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <ecore:EPackage xmi:version="2.0"
     xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -138,9 +138,9 @@ In the meta-model requirements part an XML Ecore file shows the elements of the 
 </ecore:EPackage>
 ```
 
-The XML model file instead describes the ATM Simulation goal graph, describing the refinement of each goal, contribution links to the sofgoals, quality constraints associated to each sofgoal and also domain assumptions related to some goal/task. But also provides important information on the adaptation process by describing the requirements that the AwReqs refer to, along with the ```AdaptationStrategy```, ```ResolutionCondition```, ```ApplicabilityCondition```, but also ```parameters``` and their default values and the differential ```relations```.
+The XML model file instead describes the ATM Simulation goal graph, describing the refinement of each goal, contribution links to the sofgoals, quality constraints associated to each sofgoal and also domain assumptions related to some goal/task. But also provides important information on the adaptation process by describing the requirements that the AwReqs refer to, along with the `AdaptationStrategy`, `ResolutionCondition`, `ApplicabilityCondition`, but also `parameters` and their default values and the differential `relations`.
 
-```XML
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <atm:AtmGoalModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:atm="http://disi.unitn.it/zanshin/1.0/atm" xmlns:it.unitn.disi.zanshin.model="http://disi.unitn.it/zanshin/1.0/eca">
   <rootGoal xsi:type="atm:GProvideATM">
@@ -505,7 +505,7 @@ The ATM Simulation needs to be executed after running the _Zanshin_ framework. B
 Scenario 01: Printer Malfunction
 --------------------------------
 
-Actually, in the ATM simulation used for this experiment, the classes ```ReceiptPrinter.java``` and ```SimReceiptPrinter.java``` simulate what would manage physical devices in a real ATM. The ATM Simulation simulates another physical device, `Customer Console`, that manages message exchange with the customer.
+Actually, in the ATM simulation used for this experiment, the classes `ReceiptPrinter.java` and `SimReceiptPrinter.java` simulate what would manage physical devices in a real ATM. The ATM Simulation simulates another physical device, `Customer Console`, that manages message exchange with the customer.
 
 ![Initial view of the ATM simulation.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/ATM-simulation-initial-view.png)
 
@@ -533,12 +533,12 @@ In order to simulate a failure in the ATM Simulation, a new checkbox is added be
 		})
 ```
 
-The class ```SimulatedATMDefect``` **extends** the ```RuntimeException``` class. By using this custom exception class we will capture the fictitious failure of the task `Print`.
+The class `SimulatedATMDefect` **extends** the `RuntimeException` class. By using this custom exception class we will capture the fictitious failure of the task `Print`.
 
 ```java
-package zanshin;
+	package zanshin;
 
-public class SimulatedATMDefect extends RuntimeException {}
+	public class SimulatedATMDefect extends RuntimeException {}
 ```
 
 Once the ATM is set in a defective ATM, the `TargetSystemController` will throw a SimulatedATMDefect exception.
@@ -550,7 +550,7 @@ Once the ATM is set in a defective ATM, the `TargetSystemController` will throw 
 ```
 
 In order to avoid excessive changes of the original code of the ATM Simulation, we are using aspects for code instrumenting.
-In the ```Print.aj``` aspect we are defining a pointcut ```printReceipt()``` in order to capture every execution of the `printing receipt` method execution of the class `ReceiptPrinter`. After that different advices are declared in order for the controller (represented by an instance of the ```TargetSystemController```) to log the **Start**, **Failure** and if no failure occurs, the **Success** of the requirement. The constructs used for loogging the different states of the requirement are: ```before()``` - in the case of the `Start` log, ```after throwing()``` - in the case of a `Failure` log and ```after returning()``` for the `Success` log.
+In the `Print.aj` aspect we are defining a pointcut `printReceipt()` in order to capture every execution of the `printing receipt` method execution of the class `ReceiptPrinter`. After that different advices are declared in order for the controller (represented by an instance of the `TargetSystemController`) to log the **Start**, **Failure** and if no failure occurs, the **Success** of the requirement. The constructs used for loogging the different states of the requirement are: `before()` - in the case of the `Start` log, `after throwing()` - in the case of a `Failure` log and `after returning()` for the `Success` log.
 
 ```java
 import zanshin.AtmRequirement;
@@ -627,7 +627,7 @@ case PRINTING_RECEIPT_STATE:
 
 In this state the `simulated defect` has been already captured by the controller and the next important step is the adaptation action for fixing the failure. 
 
-Firstly, all the requirements that are considered need to be declared. In the class ```Atmrequirement``` the requirement `TPrintReceipt` will be declared and also the awareness requirement **AR3** which it refers to also. These object will be transformed in string, by using a ```toString()``` method. Further on we will declare the getter for requirement name and a match ```boolean matches(String reqName) ```  method in order to identify the requirement to which the adaptation action refers.
+Firstly, all the requirements that are considered need to be declared. In the class `Atmrequirement` the requirement `TPrintReceipt` will be declared and also the awareness requirement **AR3** which it refers to also. These object will be transformed in string, by using a `toString()` method. Further on we will declare the getter for requirement name and a match `boolean matches(String reqName)`  method in order to identify the requirement to which the adaptation action refers.
 
 ```java
 package zanshin;
@@ -660,8 +660,9 @@ public enum AtmRequirement {
 		return name;
 	}
 }
+```
 
-All the possible EvoReq command that the framework will use to perform an adaptation are listed in the ```AdaptationInstruction``` class [SEAMS 2012](http://dx.doi.org/10.1109/SEAMS.2012.6224402).
+All the possible EvoReq command that the framework will use to perform an adaptation are listed in the `AdaptationInstruction` class [SEAMS 2012](http://dx.doi.org/10.1109/SEAMS.2012.6224402).
 
 ```java
 package zanshin;
@@ -685,7 +686,7 @@ public enum AdaptationInstruction {
 ```
 
 In this case, the adaptation instruction considered for the **Retry** Strategy is **INITIATE** and **ABORT** instruction. 
-In the ```AdaptationThrad``` class, the instrutions used in this scenario are implemented. in the INITIATE case, after retreiving the name of the requirement, a matching is perfomed in order to check if the AwReq failed is the ```T_PRINT_RECEIPT```. In the WAIT case the ```displayWaitDialog(waitTime)``` will be executed and in the ABORT case, ```failgracefully()``` to notify the Awreq failure.
+In the `AdaptationThrad` class, the instrutions used in this scenario are implemented. in the INITIATE case, after retreiving the name of the requirement, a matching is perfomed in order to check if the AwReq failed is the `T_PRINT_RECEIPT`. In the WAIT case the `displayWaitDialog(waitTime)` will be executed and in the ABORT case, `failGracefully()` to notify the Awreq failure.
 
 ```java
 private void processAdaptationAction(AdaptationAction action) {
@@ -712,7 +713,7 @@ private void processAdaptationAction(AdaptationAction action) {
 }
 ``` 
 
-When the checkbox **Defective ATM** is selected, so the printing malfunction is simulated, the controller will capture the failure. Than a ```WaitPanel``` will show up to the customer,
+When the checkbox **Defective ATM** is selected, so the printing malfunction is simulated, the controller will capture the failure. Than a `WaitPanel` will show up to the customer,
 
 ```java
 package zanshin;
@@ -738,12 +739,12 @@ class WaitPanel extends Panel {
 }
 ```
 
-informing about the malfuntion and to please retry again. Also the second time he/she will get the same ```WaitPanel```, because of the maximal execution per session set up to 2.
+informing about the malfuntion and to please retry again. Also the second time he/she will get the same `WaitPanel`, because of the maximal execution per session set up to 2.
 
 ![Wait panel.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/WaitPanel.png)
 
 After each failure the customer will be asked to proceed, by a **Ready to proceed** message displayed in the console.
-If retrying for the second time and the Defective ATM is checked, the customer will be notified with a ``AbortPanel```,
+If retrying for the second time and the Defective ATM is checked, the customer will be notified with a `AbortPanel`,
 
 ```java
 package zanshin;
