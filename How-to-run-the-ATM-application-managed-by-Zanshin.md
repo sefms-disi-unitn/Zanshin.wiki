@@ -553,76 +553,75 @@ In order to avoid excessive changes of the original code of the ATM Simulation, 
 In the `Print.aj` aspect we are defining a pointcut `printReceipt()` in order to capture every execution of the `printing receipt` method execution of the class `ReceiptPrinter`. After that different advices are declared in order for the controller (represented by an instance of the `TargetSystemController`) to log the **Start**, **Failure** and if no failure occurs, the **Success** of the requirement. The constructs used for loogging the different states of the requirement are: `before()` - in the case of the `Start` log, `after throwing()` - in the case of a `Failure` log and `after returning()` for the `Success` log.
 
 ```java
-import zanshin.AtmRequirement;
-import zanshin.TargetSystemController;
-import zanshin.ZanshinUtil;
-import atm.physical.ReceiptPrinter;
-import banking.Receipt;
-
-public aspect Print {
-	pointcut printReceipt(): 
-			execution (void ReceiptPrinter.printReceipt(Receipt));
-
-	before(): printReceipt() {
-		ZanshinUtil.logAspect(getClass(), "before", thisJoinPoint);
-
-		// Logs the task has started.
-		TargetSystemController controller = TargetSystemController.getInstance();
-		controller.logRequirementStart(AtmRequirement.T_PRINT_RECEIPT);
-	}
+	import zanshin.AtmRequirement;
+	import zanshin.TargetSystemController;
+	import zanshin.ZanshinUtil;
+	import atm.physical.ReceiptPrinter;
+	import banking.Receipt;
 	
-	after() throwing(): printReceipt() {
-		ZanshinUtil.logAspect(getClass(), "after throwing", thisJoinPoint);
-
-		// In case of errors, logs that the task has failed.
-		TargetSystemController controller = TargetSystemController.getInstance();
-		controller.logRequirementFailure(AtmRequirement.T_PRINT_RECEIPT);
-	}
+	public aspect Print {
+		pointcut printReceipt(): 
+				execution (void ReceiptPrinter.printReceipt(Receipt));
 	
-	after() returning(): printReceipt() {
-		ZanshinUtil.logAspect(getClass(), "after returning", thisJoinPoint);
-
-		// If no errors happened, logs that the task was successful.
-		TargetSystemController controller = TargetSystemController.getInstance();
-		controller.logRequirementSuccess(AtmRequirement.T_PRINT_RECEIPT);
+		before(): printReceipt() {
+			ZanshinUtil.logAspect(getClass(), "before", thisJoinPoint);
+	
+			// Logs the task has started.
+			TargetSystemController controller = TargetSystemController.getInstance();
+			controller.logRequirementStart(AtmRequirement.T_PRINT_RECEIPT);
+		}
+		
+		after() throwing(): printReceipt() {
+			ZanshinUtil.logAspect(getClass(), "after throwing", thisJoinPoint);
+	
+			// In case of errors, logs that the task has failed.
+			TargetSystemController controller = TargetSystemController.getInstance();
+			controller.logRequirementFailure(AtmRequirement.T_PRINT_RECEIPT);
+		}
+		
+		after() returning(): printReceipt() {
+			ZanshinUtil.logAspect(getClass(), "after returning", thisJoinPoint);
+	
+			// If no errors happened, logs that the task was successful.
+			TargetSystemController controller = TargetSystemController.getInstance();
+			controller.logRequirementSuccess(AtmRequirement.T_PRINT_RECEIPT);
+		}
 	}
-}
 ```
 
 So, when a customer perform a transaction, the ATM will be in a **PRINTING_RECEIPT_STATE** in order to inform the Receipt Printer that a transaction-receipt should be printed. In this portion of the code we performed some changes, by adding a 
 try/catch block in which the simulated defect will be ignored and wait for the fix.
 
 ```java
-/* ... */
+	/* ... */
 
-case PRINTING_RECEIPT_STATE:
-
-	// <Zanshin Modification>
-	// Added the try-catch block around the printReceipt() call to ignore simulated defects and wait for the fix.
-	try {
-		atm.getReceiptPrinter().printReceipt(receipt);
-		state = ASKING_DO_ANOTHER_STATE;
-	}
-	catch (SimulatedATMDefect e) {
-		Logger.defaultLogger.info("Ignoring (swallowing) a simulated ATM defect exception...");
-		TargetSystemController controller = TargetSystemController.getInstance();
+	case PRINTING_RECEIPT_STATE:
+		// <Zanshin Modification>
+		// Added the try-catch block around the printReceipt() call to ignore simulated defects and wait for the fix.
 		try {
-			synchronized (controller) {
-				controller.wait();
-			}
+			atm.getReceiptPrinter().printReceipt(receipt);
+			state = ASKING_DO_ANOTHER_STATE;
 		}
-	catch (InterruptedException ie) {
-		Logger.defaultLogger.info("Thread interrupted while waiting for Zanshin: {0}", ie.getMessage());
-			ie.printStackTrace();
+		catch (SimulatedATMDefect e) {
+			Logger.defaultLogger.info("Ignoring (swallowing) a simulated ATM defect exception...");
+			TargetSystemController controller = TargetSystemController.getInstance();
+			try {
+				synchronized (controller) {
+					controller.wait();
+				}
 			}
-			if (controller.isInAbortState()) {
-				state = ASKING_DO_ANOTHER_STATE;
-				controller.setInAbortState(false);
+		catch (InterruptedException ie) {
+			Logger.defaultLogger.info("Thread interrupted while waiting for Zanshin: {0}", ie.getMessage());
+				ie.printStackTrace();
+				}
+				if (controller.isInAbortState()) {
+					state = ASKING_DO_ANOTHER_STATE;
+					controller.setInAbortState(false);
+				}
 			}
-		}
-		break;
+			break;
 
-/* ... */
+	/* ... */
 ```
 
 In this state the `simulated defect` has been already captured by the controller and the next important step is the adaptation action for fixing the failure. 
@@ -662,81 +661,81 @@ public enum AtmRequirement {
 }
 ```
 
-All the possible EvoReq command that the framework will use to perform an adaptation are listed in the `AdaptationInstruction` class [SEAMS 2012](http://dx.doi.org/10.1109/SEAMS.2012.6224402).
+All the possible EvoReq command that the framework will use to perform an adaptation are listed in the `AdaptationInstruction` class (see the [SEAMS 2012 paper](http://dx.doi.org/10.1109/SEAMS.2012.6224402)).
 
 ```java
-package zanshin;
-
-public enum AdaptationInstruction {
-	ABORT,
-	APPLY_CONFIG,
-	CHANGE_PARAMETER,
-	COPY_DATA,
-	DISABLE,
-	ENABLE,
-	INITIATE,
-	RESUME,
-	ROLLBACK,
-	SEND_WARNING,
-	SUSPEND,
-	TERMINATE,
-	WAIT,
-	WAIT_FOR_FIX;
-}
+	package zanshin;
+	
+	public enum AdaptationInstruction {
+		ABORT,
+		APPLY_CONFIG,
+		CHANGE_PARAMETER,
+		COPY_DATA,
+		DISABLE,
+		ENABLE,
+		INITIATE,
+		RESUME,
+		ROLLBACK,
+		SEND_WARNING,
+		SUSPEND,
+		TERMINATE,
+		WAIT,
+		WAIT_FOR_FIX;
+	}
 ```
 
 In this case, the adaptation instruction considered for the **Retry** Strategy is **INITIATE** and **ABORT** instruction. 
 In the `AdaptationThrad` class, the instrutions used in this scenario are implemented. in the INITIATE case, after retreiving the name of the requirement, a matching is perfomed in order to check if the AwReq failed is the `T_PRINT_RECEIPT`. In the WAIT case the `displayWaitDialog(waitTime)` will be executed and in the ABORT case, `failGracefully()` to notify the Awreq failure.
 
 ```java
-private void processAdaptationAction(AdaptationAction action) {
-	log.info("Adaptation Thread processing action: {0}", action);
-
-	switch (action.getInstruction()) {
-	case INITIATE:
-		String reqName = action.getParams()[1].toString();
-		if (AtmRequirement.T_PRINT_RECEIPT.matches(reqName))
-			retryPrintReceipt();
-		break;
+	private void processAdaptationAction(AdaptationAction action) {
+		log.info("Adaptation Thread processing action: {0}", action);
 	
-	/* ... */
-
-	case WAIT:
-		long waitTime = Long.parseLong(action.getParams()[1].toString());
-		displayWaitDialog(waitTime);
-		break;
-									
-	case ABORT:
-		failGracefully();
-		break;
+		switch (action.getInstruction()) {
+		case INITIATE:
+			String reqName = action.getParams()[1].toString();
+			if (AtmRequirement.T_PRINT_RECEIPT.matches(reqName))
+				retryPrintReceipt();
+			break;
+		
+		/* ... */
+	
+		case WAIT:
+			long waitTime = Long.parseLong(action.getParams()[1].toString());
+			displayWaitDialog(waitTime);
+			break;
+										
+		case ABORT:
+			failGracefully();
+			break;
+		}
 	}
-}
-``` 
+```
 
 When the checkbox **Defective ATM** is selected, so the printing malfunction is simulated, the controller will capture the failure. Than a `WaitPanel` will show up to the customer,
 
 ```java
-package zanshin;
-
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.Label;
-import java.awt.Panel;
-
-class WaitPanel extends Panel {
-	WaitPanel(long waitTime) {
-		setLayout(new GridLayout(0, 1, 0, 0));
-		setFont(new Font("Monospaced", Font.PLAIN, 14));
-
-		add(new Label("", Label.CENTER));
-		add(new Label("We are very sorry...", Label.CENTER));
-		add(new Label("There has been a malfunction in the ATM.", Label.CENTER));
-		add(new Label("In case this is a temporary glitch,", Label.CENTER));
-		add(new Label("we ask you to please try the operation", Label.CENTER));
-		add(new Label("again in " + (waitTime / 1000) + " seconds...", Label.CENTER));
-		add(new Label("(This message will close automatically)", Label.CENTER));
+	package zanshin;
+	
+	import java.awt.Font;
+	import java.awt.GridLayout;
+	import java.awt.Label;
+	import java.awt.Panel;
+	
+	class WaitPanel extends Panel {
+		WaitPanel(long waitTime) {
+			setLayout(new GridLayout(0, 1, 0, 0));
+			setFont(new Font("Monospaced", Font.PLAIN, 14));
+	
+			add(new Label("", Label.CENTER));
+			add(new Label("We are very sorry...", Label.CENTER));
+			add(new Label("There has been a malfunction in the ATM.", Label.CENTER));
+			add(new Label("In case this is a temporary glitch,", Label.CENTER));
+			add(new Label("we ask you to please try the operation", Label.CENTER));
+			add(new Label("again in " + (waitTime / 1000) + " seconds...", Label.CENTER));
+			add(new Label("(This message will close automatically)", Label.CENTER));
+		}
 	}
-}
 ```
 
 informing about the malfuntion and to please retry again. Also the second time he/she will get the same `WaitPanel`, because of the maximal execution per session set up to 2.
@@ -747,25 +746,25 @@ After each failure the customer will be asked to proceed, by a **Ready to procee
 If retrying for the second time and the Defective ATM is checked, the customer will be notified with a `AbortPanel`,
 
 ```java
-package zanshin;
-
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.Label;
-import java.awt.Panel;
-
-class AbortPanel extends Panel {
-	AbortPanel(long waitTime) {
-		setLayout(new GridLayout(0, 1, 0, 0));
-		setFont(new Font("Monospaced", Font.PLAIN, 14));
-
-		add(new Label("", Label.CENTER));
-		add(new Label("We are very sorry...", Label.CENTER));
-		add(new Label("It does not seem to be a temporary glitch.", Label.CENTER));
-		add(new Label("Please contact our customer service.", Label.CENTER));
-		add(new Label("(This message will close automatically)", Label.CENTER));
+	package zanshin;
+	
+	import java.awt.Font;
+	import java.awt.GridLayout;
+	import java.awt.Label;
+	import java.awt.Panel;
+	
+	class AbortPanel extends Panel {
+		AbortPanel(long waitTime) {
+			setLayout(new GridLayout(0, 1, 0, 0));
+			setFont(new Font("Monospaced", Font.PLAIN, 14));
+	
+			add(new Label("", Label.CENTER));
+			add(new Label("We are very sorry...", Label.CENTER));
+			add(new Label("It does not seem to be a temporary glitch.", Label.CENTER));
+			add(new Label("Please contact our customer service.", Label.CENTER));
+			add(new Label("(This message will close automatically)", Label.CENTER));
+		}
 	}
-}
 ```
 
 notifying that the malfunction hasn´t been fixed and the awareness requirement AR3 will fail
