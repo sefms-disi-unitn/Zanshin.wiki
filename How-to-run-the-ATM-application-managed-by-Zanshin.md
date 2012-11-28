@@ -21,8 +21,10 @@ ATM Simulation model
 -------------------------
 
 The ATM Simulation requirements model is built as a goal-oriented requirements model, in terms of `goals`, `task`, `softgoals`, `quality constraints`(QCs) and `domain assumptions`(DAs). The main goal of the system is `Provide ATM`, which is AND-decomposed 
-in **g2** `Operator Start ATM`, **g4** `Serve Customer` and **g25** `Operator Shutdown ATM`. All of the sub-goals have to be executed in order for the main goal to be fulfilled. And further on with the other goal decomposition, softgoals contribution and domain assumptions association. The requirements model has been enriched with the **AwReqs** and the **parameters** identified during the System Identification process[System Identification for Adaptive Software Systems: A Requirements Engineering Perspective](http://link.springer.com/chapter/10.1007%2F978-3-642-24606-7_26?LI=true). Also AwReqs and goal-model parameters are introduced by extending respectively `EcaAwReqs` and `Parameter` class. 
-[ATM simulation GORE-model+AwReqs](/Zanshin.wiki/images/ATMsim - AwReqs.png)
+in **g2** `Operator Start ATM`, **g4** `Serve Customer` and **g25** `Operator Shutdown ATM`. All of the sub-goals have to be executed in order for the main goal to be fulfilled. And further on with the other goal decomposition, softgoals contribution and domain assumptions association. The requirements model has been enriched with the **AwReqs** and the **parameters** identified during the System Identification process (see the[System Identification for Adaptive Software Systems: A Requirements Engineering Perspective](http://link.springer.com/chapter/10.1007%2F978-3-642-24606-7_26?LI=true)). Also AwReqs and goal-model parameters are introduced by extending respectively `EcaAwReqs` and `Parameter` class.
+ 
+![ATM simulation GORE-model+AwReqs.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/ATMsim - AwReqs.png)
+
 As mentioned in the previous sections, the farmework exploits two main inputs, the ATM simulation [meta-model](Creating a simulation, part 1. The meta model file) and the ATM Simulation [model](Creating a simulation, part 2. The model).
 
 In the meta-model requirements part an XML Ecore file shows the elements of the model and the base class that each element extends. 
