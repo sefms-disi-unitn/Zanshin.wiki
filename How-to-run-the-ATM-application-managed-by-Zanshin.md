@@ -25,8 +25,7 @@ in **g2** `Operator Start ATM`, **g4** `Serve Customer` and **g25** `Operator Sh
  
 ![ATM simulation GORE-model+AwReqs.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/ATMsim - AwReqs.png)
 
-As mentioned in the previous sections, the farmework exploits two main inputs, the ATM simulation [meta-model](Creating a simulation, part 1. The meta model file) and the ATM Simulation [model](Creating a simulation, part 2. The model).
-
+As mentioned in the previous sections, the farmework exploits two main inputs, the ATM simulation _meta-model_ and the ATM Simulation _model_.
 In the meta-model requirements part an XML Ecore file shows the elements of the model and the base class that each element extends. 
 
 ```xml
@@ -740,7 +739,7 @@ When the checkbox **Defective ATM** is selected, so the printing malfunction is 
 	}
 ```
 
-informing about the malfuntion and to please retry again. Also the second time he/she will get the same `WaitPanel`, because of the maximal execution per session set up to 2.
+informing about the malfunction and to please retry again. Also the second time the customer will get the same `WaitPanel`, because of the maximal execution per session set up to 2.
 
 ![Wait panel.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/WaitPanel.png)
 
