@@ -11,3 +11,5 @@ In the mean time, you can read:
 * Two papers talk about the reconfiguration aspects of the adaptation part of the approach: the [ER 2011 paper](http://dx.doi.org/10.1007/978-3-642-24606-7_26) focuses on adding the necessary information to the model, whereas the CoopIS 2012 paper (not yet available online) describes the _Qualia_ framework;
 
 * Finally, the [SEAMS 2012](http://dx.doi.org/10.1109/SEAMS.2012.6224402) paper (which has also an extended version published in the [Computer Science - Research and Development journal](http://dx.doi.org/10.1007/s00450-012-0232-2)) focuses in the evolution aspects of the adaptation part of the approach.
+
+![Overview of the framework.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/framework-overview.png)
