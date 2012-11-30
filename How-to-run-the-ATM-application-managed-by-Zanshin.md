@@ -778,8 +778,8 @@ But, if after retrying for the second time, we uncheck the Defective ATM box, it
 
 
 
-Scenario 2: Insufficient amount of money to perform withdraw
-------------------------------------------------------------
+Scenario 2: Insufficient amount of money to perform a withdraw
+--------------------------------------------------------------
 
 After being authenticated, by means of card and PIN number, the customer shiuld be able to perform different kind of transaction: _withdraw_, _deposit_, _transfer_ and _balance inquiry_. For all these transactions, an important step is to get the transaction specifics, in term of _account_, _amount_, _check account existenxe_, _check funds_ and so on. 
 
@@ -821,6 +821,7 @@ protected Receipt completeTransaction() {
 		}
 	};
 }
+```
 	
 The customer is asked to digit the amount of cash to withdraw, with a menu choice (from 20 up to 200 euros).
 ![amount to withdraw.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/amount.png) 
@@ -834,14 +835,15 @@ For this scenario, the class `NoCashException` is defined as a custom RuntimeExc
 ```java
 	package zanshin;
 
-/*... */
+	/*... */
 
-public class NoCashException extends RuntimeException {}
+	public class NoCashException extends RuntimeException {}
 ``` 
 
 When the amount of cash is less or equal than the request, the `TargetSystemController` will throw the  **NoCashException** exception and also it will get the amount digited by the customer.
 
 ```java
+
 /*...*/
 	private Money lastAmount;
 /*...*/
@@ -855,6 +857,7 @@ When the amount of cash is less or equal than the request, the `TargetSystemCont
 		throw new NoCashException();
 	}
 /*...*/
+
 ```
 
 As for the previous scenario, aspects are used for code instrumenting. In order to capture the execution of the method `getSpecificsFromCustomer()` in which the is performed a check between the amount of cash existing in the cash dispenser and the required amount. The `before()`, `after throwing()` and `after returning()` constructs are have been used to capture the **Start**, **Failure** and the **Success** (meaning that, if no _failure_ occurs between the _start_ and the _end_ than it represents the success).
@@ -901,6 +904,7 @@ If the amount cannot be dispensed from the cash dispenser, than the controller w
 In this case, the adaptation startegy considered is handled by the **apply_config** instruction. This instruction will be applied to the requirement that contains the _NOA_ as key for the new reconfiguration.
 
 ```java
+
 case APPLY_CONFIG:
 	Map<String, String> newConfig = (Map<String, String>)action.getParams()[0];
 	if (newConfig.containsKey(AtmRequirement.NOA.getName())) {
@@ -908,14 +912,18 @@ case APPLY_CONFIG:
 	retryWithdrawal();
 	}
 	break;
+
 ```
+
 The ```applyConfig()``` will be the method that _Zanshin_ farmework will use to communicate with the ATM Simulation.
 
 ```java
+
 public void applyConfig(Long sessionId, Map<String, String> newConfig) {
 	log.info("ATM Zanshin Controller received EvoReq operation from Zanshin: apply-config({0}) [session: {1}]", newConfig, sessionId);
 	enqueueAdaptationAction(new AdaptationAction(AdaptationInstruction.APPLY_CONFIG, sessionId, newConfig));
 }
+
 ```
 
 In the model, the AR2, refers tho the goal `Detect cash amount`. This is a **Neverfail** AwReq and the adaptation strategy choosen is the _Reconfiguration Srategy_ and the algorithm applied _Qualia_. It has been identified a _Control Variable_, which is **NOA** (number of operators available). We assumed that the bank offers the possibility to assist its customers in case of help or support during their transactions. By default the **NOA** is set up to 1. Depending on the customer number the bank decides to increase the number of the operators, by affecting possitively the goal **g4** _Serve Customers_.
