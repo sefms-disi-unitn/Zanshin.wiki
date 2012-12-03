@@ -824,6 +824,7 @@ protected Receipt completeTransaction() {
 ```
 	
 The customer is asked to digit the amount of cash to withdraw, with a menu choice (from 20 up to 200 euros).
+
 ![Amount to withdraw.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/amount.png) 
 
 In the ATM Simulation, if the amount selected is less or equal than the cash available in the cash dispenser, the cash will be successfully dispensed otherwise in the ordiginal ATM SImulation version the customer will be re-asked to insert a `correct` amount in order to proceed.
@@ -843,7 +844,6 @@ For this scenario, the class `NoCashException` is defined as a custom RuntimeExc
 When the amount of cash is less or equal than the request, the `TargetSystemController` will throw the  **NoCashException** exception and also it will get the amount digited by the customer.
 
 ```java
-
 /*...*/
 	private Money lastAmount;
 /*...*/
@@ -857,8 +857,8 @@ When the amount of cash is less or equal than the request, the `TargetSystemCont
 		throw new NoCashException();
 	}
 /*...*/
-
 ```
+
 
 As for the previous scenario, aspects are used for code instrumenting. In order to capture the execution of the method `getSpecificsFromCustomer()` in which the is performed a check between the amount of cash existing in the cash dispenser and the required amount. The `before()`, `after throwing()` and `after returning()` constructs are have been used to capture the **Start**, **Failure** and the **Success** (meaning that, if no _failure_ occurs between the _start_ and the _end_ than it represents the success).
 
