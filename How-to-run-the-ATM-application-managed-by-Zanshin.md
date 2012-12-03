@@ -841,7 +841,7 @@ For this scenario, the class `NoCashException` is defined as a custom RuntimeExc
 	public class NoCashException extends RuntimeException {}
 ``` 
 
-When the amount of cash is less or equal than the request, the `TargetSystemController` will throw the  **NoCashException** exception and also it will get the amount digited by the customer.
+When the amount of cash is less or equal than the request, the ```TargetSystemController``` will throw the  **NoCashException** exception and also it will get the amount digited by the customer.
 
 ```java
 /*...*/
