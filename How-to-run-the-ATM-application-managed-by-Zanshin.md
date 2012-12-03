@@ -824,11 +824,11 @@ protected Receipt completeTransaction() {
 ```
 	
 The customer is asked to digit the amount of cash to withdraw, with a menu choice (from 20 up to 200 euros).
-![amount to withdraw.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/amount.png) 
+![Amount to withdraw.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/amount.png) 
 
 In the ATM Simulation, if the amount selected is less or equal than the cash available in the cash dispenser, the cash will be successfully dispensed otherwise in the ordiginal ATM SImulation version the customer will be re-asked to insert a `correct` amount in order to proceed.
 
-![amount not available.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/amountNA.png) 
+![Amount not available.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/amountNA.png) 
 
 For this scenario, the class `NoCashException` is defined as a custom RuntimeException, representing the exception in which the amount of cash doesn´t fulfill the customers withdrawal request.
 
@@ -946,15 +946,15 @@ This relation is also defined in the ATM model along with the control variable d
 
 So, when the customer is trying to withdraw an amount bigger than what can be dispensed, a new panel will show up,
 
-![no cash panel.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/nocashpanel.png)
+![No cash panel.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/nocashpanel.png)
  
 informing the customer that the cash dispenser is not charged properly and after that will ask if he/she wants to wait for an operator in order to successfully conclude the transaction (also informing him that it will happen within 3 minutes, as the workload for the customer could not be more than 3 minutes in the case of a withdraw operation).
 
-![wait for operator.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/waitforoperator.png)
+![Wait for operator.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/waitforoperator.png)
 
 If the customer should not wait, it can be possible to continue  with any other transaction. 
 
-![not wait for operator.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/notwaitforoperator.png)
+![Not wait for operator.]((https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/notwaitforoperator.png)
 
 In the case the customer decides to wait fot the operator, the cash will be successfully dispensed.
 It is supposed that when the withdrawal fails for such reason, the bank sends a message to an operator. Than the operator will charge the dispenser manually and after that the customer retries the transaction and takes the receipt of the completed transaction. 
