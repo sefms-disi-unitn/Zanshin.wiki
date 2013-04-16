@@ -21,10 +21,11 @@ ATM Simulation model
 -------------------------
 
 The ATM Simulation requirements model is built as a goal-oriented requirements model, in terms of `goals`, `task`, `softgoals`, `quality constraints`(QCs) and `domain assumptions`(DAs). The main goal of the system is `Provide ATM`, which is AND-decomposed 
-in **g2** `Operator Start ATM`, **g4** `Serve Customer` and **g25** `Operator Shutdown ATM`. All of the sub-goals have to be executed in order for the main goal to be fulfilled. And further on with the other goal decomposition, softgoals contribution and domain assumptions association. The requirements model has been enriched with the **AwReqs** and the **parameters** identified during the System Identification process[System Identification for Adaptive Software Systems: A Requirements Engineering Perspective](http://link.springer.com/chapter/10.1007%2F978-3-642-24606-7_26?LI=true). Also AwReqs and goal-model parameters are introduced by extending respectively `EcaAwReqs` and `Parameter` class. 
-[ATM simulation GORE-model+AwReqs](/Zanshin.wiki/images/ATMsim - AwReqs.png)
-As mentioned in the previous sections, the farmework exploits two main inputs, the ATM simulation [meta-model](Creating a simulation, part 1. The meta model file) and the ATM Simulation [model](Creating a simulation, part 2. The model).
+in **g2** `Operator Start ATM`, **g4** `Serve Customer` and **g25** `Operator Shutdown ATM`. All of the sub-goals have to be executed in order for the main goal to be fulfilled. And further on with the other goal decomposition, softgoals contribution and domain assumptions association. The requirements model has been enriched with the **AwReqs** and the **parameters** identified during the System Identification process (see the paper [System Identification for Adaptive Software Systems: A Requirements Engineering Perspective](http://link.springer.com/chapter/10.1007%2F978-3-642-24606-7_26?LI=true)). Also AwReqs and goal-model parameters are introduced by extending respectively `EcaAwReqs` and `Parameter` class.
+ 
+![ATM simulation GORE-model+AwReqs.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/ATMsim - AwReqs.png)
 
+As mentioned in the previous sections, the farmework exploits two main inputs, the ATM simulation _meta-model_ and the ATM Simulation _model_.
 In the meta-model requirements part an XML Ecore file shows the elements of the model and the base class that each element extends. 
 
 ```xml
@@ -738,7 +739,7 @@ When the checkbox **Defective ATM** is selected, so the printing malfunction is 
 	}
 ```
 
-informing about the malfuntion and to please retry again. Also the second time he/she will get the same `WaitPanel`, because of the maximal execution per session set up to 2.
+informing about the malfunction and to please retry again. Also the second time the customer will get the same `WaitPanel`, because of the maximal execution per session set up to 2.
 
 ![Wait panel.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/WaitPanel.png)
 
@@ -772,6 +773,197 @@ notifying that the malfunction hasn´t been fixed and the awareness requirement 
 ![Abort panel.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/AbortPanel.png)
 
 But, if after retrying for the second time, we uncheck the Defective ATM box, it will simulate an error fixing of the system and the transaction receipt will be displayed, meaning that the awareness requirement succeded.
+
+
+
+
+
+Scenario 2: Insufficient amount of money to perform a withdraw
+--------------------------------------------------------------
+
+After being authenticated, by means of card and PIN number, the customer shiuld be able to perform different kind of transaction: _withdraw_, _deposit_, _transfer_ and _balance inquiry_. For all these transactions, an important step is to get the transaction specifics, in term of _account_, _amount_, _check account existenxe_, _check funds_ and so on. 
+
+In this scenario we are referring to the **withdrawal transaction** case, in which the customer is requested wheather the withdrawal could be performed _fromm_ the _Checking_ , the _Savings_ or the _Money Market_ and after that to digit the desirable amount of money, because the other data are associated to the card number previously digited. Choosing **Checking** or **Savings** does not make any change for the our goal, so we will not consider this stap during the transaction.
+The class responsible for the **withdrawal** operation is ```Withdrawal```. This class **extends** the _abstract_```Transaction``` class, which refers to all the possible kind of transactions. To perform a withdrawal, it implements the method `getSpecificsFromCustomer()`, in order to get the account and the amount of money to withdraw and concludes with a message sent to the bank with the specifics of such transaction. Also it implements the `completeTransaction()` method for the creation of the receipt related to the withdrawal operation.
+```java
+/*...*/
+protected Message getSpecificsFromCustomer() throws CustomerConsole.Cancelled {
+
+	from = atm.getCustomerConsole().readMenuChoice("Account to withdraw from", AccountInformation.ACCOUNT_NAMES);
+	String[] amountOptions = { "$20", "$40", "$60", "$100", "$200" };
+	Money[] amountValues = { new Money(20), new Money(40), new Money(60), new Money(100), new Money(200) };
+
+	String amountMessage = "";
+	boolean validAmount = false;
+	while (!validAmount) {
+	amount = amountValues[atm.getCustomerConsole().readMenuChoice(amountMessage + "Amount of cash to withdraw", amountOptions)];
+
+	validAmount = atm.getCashDispenser().checkCashOnHand(amount);
+	// <Zanshin Modification>
+	// Passing to the controller the withdrawal amount that is supposed to raise the exception 
+	if (!validAmount){
+	TargetSystemController controller = TargetSystemController.getInstance();
+	    controller.simulateNoCashError(amount);
+		}
+			
+	}
+	return new Message(Message.WITHDRAWAL, card, pin, serialNumber, from, -1, amount);
+	}
+/* ... */
+protected Receipt completeTransaction() {
+
+	atm.getCashDispenser().dispenseCash(amount);
+	return new Receipt(this.atm, this.card, this, this.balances) {
+		{
+	detailsPortion = new String[2];
+	detailsPortion[0] = "WITHDRAWAL FROM: " + AccountInformation.ACCOUNT_ABBREVIATIONS[from];
+	detailsPortion[1] = "AMOUNT: " + amount.toString();
+		}
+	};
+}
+```
+	
+The customer is asked to digit the amount of cash to withdraw, with a menu choice (from 20 up to 200 euros).
+
+![Amount to withdraw.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/amount.png) 
+
+In the ATM Simulation, if the amount selected is less or equal than the cash available in the cash dispenser, the cash will be successfully dispensed otherwise in the ordiginal ATM SImulation version the customer will be re-asked to insert a `correct` amount in order to proceed.
+
+![Amount not available.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/amountNA.png) 
+
+For this scenario, the class `NoCashException` is defined as a custom RuntimeException, representing the exception in which the amount of cash doesn´t fulfill the customers withdrawal request.
+
+```java
+	package zanshin;
+
+	/*... */
+
+	public class NoCashException extends RuntimeException {}
+``` 
+
+When the amount of cash is less or equal than the request, the ```TargetSystemController``` will throw the  **NoCashException** exception and also it will get the amount digited by the customer.
+
+```java
+/*...*/
+	private Money lastAmount;
+/*...*/
+	public Money getLastAmount() {
+		return lastAmount;
+	}
+/*...*/
+
+	public void simulateNoCashError(Money amount) {
+		lastAmount = amount;
+		throw new NoCashException();
+	}
+/*...*/
+```
+
+
+As for the previous scenario, aspects are used for code instrumenting. In order to capture the execution of the method `getSpecificsFromCustomer()` in which the is performed a check between the amount of cash existing in the cash dispenser and the required amount. The `before()`, `after throwing()` and `after returning()` constructs are have been used to capture the **Start**, **Failure** and the **Success** (meaning that, if no _failure_ occurs between the _start_ and the _end_ than it represents the success).
+
+```java
+import zanshin.AtmRequirement;
+import zanshin.TargetSystemController;
+import zanshin.ZanshinUtil;
+import banking.*;
+
+public aspect CashDisp {
+	pointcut DetectCash() : 
+	execution (Message getSpecificsFromCustomer());
+
+	before(): DetectCash() {
+		ZanshinUtil.logAspect(getClass(), "before", thisJoinPoint);
+		
+	// Logs the task has started.
+		TargetSystemController controller = TargetSystemController.getInstance();
+		controller.logRequirementStart(AtmRequirement.G_DETECT_CASH_AM);
+
+	}
+	
+	after() throwing(): DetectCash() {
+		ZanshinUtil.logAspect(getClass(), "after throwing", thisJoinPoint);
+
+		// In case of errors, logs that the task has failed.
+		TargetSystemController controller = TargetSystemController.getInstance();
+		controller.logRequirementFailure(AtmRequirement.G_DETECT_CASH_AM);
+		
+	}
+	
+	
+	after() returning(): DetectCash() {
+		ZanshinUtil.logAspect(getClass(), "after returning", thisJoinPoint);
+		// If no errors happened, logs that the task was successful.
+		TargetSystemController controller = TargetSystemController.getInstance();
+		controller.logRequirementSuccess(AtmRequirement.G_DETECT_CASH_AM);
+	}
+}
+```
+In the case, the amount is a **valid** one, than the withdrawal transaction will continue by printing the receipt and so on. 
+If the amount cannot be dispensed from the cash dispenser, than the controller will capture the exception and trigger the specific adaptation action.
+In this case, the adaptation startegy considered is handled by the **apply_config** instruction. This instruction will be applied to the requirement that contains the _NOA_ as key for the new reconfiguration.
+
+```java
+
+case APPLY_CONFIG:
+	Map<String, String> newConfig = (Map<String, String>)action.getParams()[0];
+	if (newConfig.containsKey(AtmRequirement.NOA.getName())) {
+	displayNoCashPanel(5000);
+	retryWithdrawal();
+	}
+	break;
+
+```
+
+The ```applyConfig()``` will be the method that _Zanshin_ farmework will use to communicate with the ATM Simulation.
+
+```java
+
+public void applyConfig(Long sessionId, Map<String, String> newConfig) {
+	log.info("ATM Zanshin Controller received EvoReq operation from Zanshin: apply-config({0}) [session: {1}]", newConfig, sessionId);
+	enqueueAdaptationAction(new AdaptationAction(AdaptationInstruction.APPLY_CONFIG, sessionId, newConfig));
+}
+
+```
+
+In the model, the AR2, refers tho the goal `Detect cash amount`. This is a **Neverfail** AwReq and the adaptation strategy choosen is the _Reconfiguration Srategy_ and the algorithm applied _Qualia_. It has been identified a _Control Variable_, which is **NOA** (number of operators available). We assumed that the bank offers the possibility to assist its customers in case of help or support during their transactions. By default the **NOA** is set up to 1. Depending on the customer number the bank decides to increase the number of the operators, by affecting possitively the goal **g4** _Serve Customers_.
+The upper bound of this CV is set up to 5, meaning that more than 5 operators will not affect any more the parent goal.
+This relation is also defined in the ATM model along with the control variable definition.
+
+```xml
+<children xsi:type="atm:AR2" target="//@rootGoal/@children.0/@children.0">
+      <condition xsi:type="it.unitn.disi.zanshin.model:ReconfigurationResolutionCondition"/>
+      <strategies xsi:type="it.unitn.disi.zanshin.model:ReconfigurationStrategy" algorithmId="qualia">
+        <condition xsi:type="it.unitn.disi.zanshin.model:ReconfigurationApplicabilityCondition"/>
+      </strategies>
+    </children>
+  </rootGoal>
+  <configuration>
+    <parameters xsi:type="atm:NOA" type="ncv" unit="1" value="1" metric="integer"/>
+  </configuration>
+  <relations indicator="//@rootGoal/@children.12" parameter="//@configuration/@parameters.0" lowerBound="0" upperBound="5"/> 
+```
+
+So, when the customer is trying to withdraw an amount bigger than what can be dispensed, a new panel will show up,
+
+![No cash panel.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/nocashpanel.png)
+ 
+informing the customer that the cash dispenser is not charged properly and after that will ask if he/she wants to wait for an operator in order to successfully conclude the transaction (also informing him that it will happen within 3 minutes, as the workload for the customer could not be more than 3 minutes in the case of a withdraw operation).
+
+![Wait for operator.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/waitforoperator.png)
+
+If the customer should not wait, it can be possible to continue  with any other transaction. 
+
+![Not wait for operator.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/notwaitforoperator.png)
+
+In the case the customer decides to wait fot the operator, the cash will be successfully dispensed.
+It is supposed that when the withdrawal fails for such reason, the bank sends a message to an operator. Than the operator will charge the dispenser manually and after that the customer retries the transaction and takes the receipt of the completed transaction. 
+
+![Printed receipt.](https://raw.github.com/wiki/sefms-disi-unitn/Zanshin/images/Receipt-example.png)
+
+
+
+
 
 
 
